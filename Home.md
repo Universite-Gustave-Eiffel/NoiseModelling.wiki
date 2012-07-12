@@ -4,5 +4,5 @@ based on the French standard method [NMPB2008](http://www.setra.equipement.gouv.
 sources evaluation and sound propagation processing.
 
 * Installation - install OrbisGIS and the NoiseMap plugin;
-* Quick Start -  demonstration without input data;
+* [Quick Start](NoiseMap-Quick-Start) -  demonstration without input data;
 * LDEN computation -  How to compute an equivalent continuous noise level as input of the propagation model;
