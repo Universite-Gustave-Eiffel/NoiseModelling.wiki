@@ -167,9 +167,9 @@ drop table multipolygon_iso purge;
 ```
 
 The final table contouring_noise_map contain for each polygon the field iso level. For the final rendering, you must use the standard NF S 31 130 for French noise map.
+https://github.com/downloads/irstv/noisemap/NF%20S%2031%20130.png
 
-[![Color Legend](http://cloud.github.com/downloads/irstv/noisemap/NF%20S%2031%20130.png)](http://cloud.github.com/downloads/irstv/noisemap/NF%20S%2031%20130.png)
-[![Tutorial Map](http://cloud.github.com/downloads/irstv/noisemap/quick_start.png)](http://cloud.github.com/downloads/irstv/noisemap/quick_start.png)
+[![Color Legend](https://github.com/downloads/irstv/noisemap/NF%20S%2031%20130.png)](https://github.com/downloads/irstv/noisemap/NF%20S%2031%20130.png)[![Tutorial Map](https://github.com/downloads/irstv/noisemap/quick_start.png)](https://github.com/downloads/irstv/noisemap/quick_start.png)
 
 This demonstration sql requests are available in the source code repository
 [https://github.com/irstv/noisemap/tree/master/sampleFiles](https://github.com/irstv/noisemap/tree/master/sampleFiles)
