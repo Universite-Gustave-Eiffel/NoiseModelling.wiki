@@ -172,5 +172,8 @@ The final table contouring_noise_map contain for each polygon the field iso leve
 ![Color Legend](images/NF%20S%2031%20130.png)
 ![Tutorial Map](images/quick_start.png)
 
+You can download the style in the SE 2.0 here :
+[NFS-31-130.se](styles/NFS-31-130.se "NFS 31-130")
+
 This demonstration sql requests are available in the source code repository
 [https://github.com/irstv/noisemap/tree/master/sampleFiles](https://github.com/irstv/noisemap/tree/master/sampleFiles)
