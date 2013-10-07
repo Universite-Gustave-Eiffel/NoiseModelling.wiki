@@ -139,6 +139,7 @@ Call the function BR_TriGrid to compute the propgation of sound from sound sourc
 drop table if exists tri_lvl;
 create table tri_lvl as SELECT * from BR_TriGrid(buildings,roads_src,'db_m',750,50,0,1.5,2.8,75,2,1,0.23);
 ```
+![BR_TriGrid result](images/orbisgis_tri_lvl.png)
 
 ### Compute the surface contouring
 
@@ -150,7 +151,7 @@ The function ST_TriangleContouring will split the triangles in the table tri_lvl
 -- iso lvls in w corresponding to dB->'45,50,55,60,65,70,75,200'
 -- the output iso will be [-inf to 45] -> 0 ]45 to 50] -> 1 etc..
 -- Theses levels corresponding to the ranges specified in the standart NF S 31 130 
-create table tricontouring_noise_map AS SELECT * from ST_TriangleContouring(tri_lvl,'the_geom','db_v1','db_v2','db_v3','31622, 100000, 316227, 1000000, 3162277, 1e+7, 31622776, 1e+20');
+create table tricontouring_noise_map AS SELECT * from ST_TriangleContouring(tri_lvl,'db_v1','db_v2','db_v3','31622, 100000, 316227, 1000000, 3162277, 1e+7, 31622776, 1e+20');
 ```
 
 ### Merge triangles into polygons
