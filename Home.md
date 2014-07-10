@@ -1,8 +1,8 @@
-NoiseMap is a scientific computation plugin for [OrbisGIS](http://www.orbisgis.org) to quickly evaluate the
-noise impact on European action plans and urban mobility plans. This model is
-based on the French standard method [NMPB2008](http://www.setra.equipement.gouv.fr/Prevision-du-bruit-routier.html). It includes traffic-to-noise
-sources evaluation and sound propagation processing.
+NoiseM@ap is a plugin of the [OrbisGIS](http://www.orbisgis.org) software (an open-source geographic information system) that able to produce noise maps of cities, according to the french standard method for the road noise [emission][nmpb_E] and using the [NMPB][nmpb_P] method for the sound propagation.
 
-* [[Installation]] - install OrbisGIS and the NoiseMap plugin;
+[nmpb_E]: http://www.setra.developpement-durable.gouv.fr/IMG/pdf/US_0957-2A_Road_noise_predictionDTRF.pdf "Road noise prediction. Part 1 - Calculating sound emissions from road traffic, SETRA (2009)"
+[nmpb_P]: http://www.setra.developpement-durable.gouv.fr/IMG/pdf/US_0957-2A_Road_noise_predictionDTRF.pdf "Road noise prediction. Part 2 - Noise propagation computation method including meteorological effects (NMPB 2008), SETRA (2009)"
+
+* [[Installation]] - install OrbisGIS and the NoiseM@p plugin;
 * [[NoiseMap-Quick-Start]] -  demonstration without input data;
 * LDEN computation -  How to compute an equivalent continuous noise level as input of the propagation model;
