@@ -1,4 +1,4 @@
-This demonstration is done entirely in the SQL Window, and do the following operations :
+This demonstration is done entirely in the SQL Window of OrbisGIS. It presents the main steps for creating a noise map in a basic urban area. This demonstration does not need extra input data (geometries or traffic data), since building and road geometries, as well as traffic data, are created during the first three steps. In a "real calculation", operators should given the corresponding "real data".
 
  * create buildings table;
  * create roads table;
