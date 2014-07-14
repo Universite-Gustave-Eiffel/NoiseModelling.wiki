@@ -29,7 +29,7 @@ INSERT INTO buildings (the_geom) VALUES (ST_GeomFromText('POLYGON ((137 89 0, 13
 INSERT INTO buildings (the_geom) VALUES (ST_GeomFromText('MULTIPOLYGON (((140 0 0,230 0 0, 230 60 0, 140 60 0,140 40 0,210 40 0,210 20 0, 140 20 0, 140 0 0)))'));
 ```
 
- ### Create roads geometries
+### Create roads geometries
 
 ```sql
 
@@ -84,7 +84,7 @@ drop table if exists roads_src_global;
 CREATE TABLE roads_src_global AS SELECT the_geom,BR_EvalSource(load_speed,lightVehicleCount,heavyVehicleCount,junction_speed,max_speed,road_type,ST_Z(ST_GeometryN(ST_ToMultiPoint(the_geom),0)),ST_Z(ST_GeometryN(ST_ToMultiPoint(the_geom),1)),ST_Length(the_geom),False) as db_m from roads_geo_and_traffic;
 ```
 
- ### Compute the spectrum repartition ###
+### Compute the spectrum repartition ###
 
 
 ```sql
