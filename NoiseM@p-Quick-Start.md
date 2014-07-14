@@ -1,11 +1,17 @@
-This demonstration is done entirely in the SQL Window of OrbisGIS. It presents the main steps for creating a noise map in a basic urban area. This demonstration does not need extra input data (geometries or traffic data), since building and road geometries, as well as traffic data, are created during the first three steps. In a "real calculation", operators should given the corresponding "real data".
+This demonstration is done entirely in the SQL Window of OrbisGIS.
 
+It presents the main steps for creating a noise map in a basic urban area. This demonstration does not need extra input data (geometries or traffic data), since building and road geometries, as well as traffic data, are created during the first three steps. In a "real calculation", operators should given the corresponding "real data".
+
+Note that this demonstration could be a good course material for lessons for acoustic and geomatics. Scripts are available in the source code repository
+[https://github.com/irstv/noisemap/tree/master/sampleFiles](https://github.com/irstv/noisemap/tree/master/sampleFiles)
+
+Content of the demonstration:
  * create buildings table;
  * create roads table;
  * create traffic roads table;
  * translate the roads traffic into road noise source;
- * Apply spectrum repartition on noise sources
- * Create a Vectorial Noise Map, with standard ISO levels
+ * Apply spectrum repartition on noise sources;
+ * Create a vectorial noise map, with standard ISO levels (NFS 31 130 standard).
 
 ## Create Input data
 ### Create buildings geometries
@@ -174,6 +180,3 @@ The final table contouring_noise_map contain for each polygon the field iso leve
 
 You can download the style in the SE 2.0 here :
 [NFS-31-130.se](styles/NFS-31-130.se "NFS 31-130")
-
-This demonstration sql requests are available in the source code repository
-[https://github.com/irstv/noisemap/tree/master/sampleFiles](https://github.com/irstv/noisemap/tree/master/sampleFiles)
