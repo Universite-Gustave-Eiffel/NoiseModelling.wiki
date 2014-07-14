@@ -5,4 +5,4 @@ NoiseM@ap is a plugin of the [OrbisGIS](http://www.orbisgis.org) software (an op
 
 * [[Installation]] - install OrbisGIS and the NoiseM@p plugin;
 * [[NoiseM@p-Quick-Start]] -  demonstration without input data;
-* LDEN computation -  How to compute an equivalent continuous noise level as input of the propagation model;
+* [[SQL functions]] - Description of the SQL functions;
