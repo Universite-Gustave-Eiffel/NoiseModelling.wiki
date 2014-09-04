@@ -12,6 +12,7 @@ INSERT INTO buildings (the_geom) VALUES (ST_GeomFromText('MULTIPOLYGON (((140 0 
 ```
 
 Create two punctual sound sources with uniform spectrum of 80 dB(A) and 100 dB(A) for each third octave band:
+
 ```mysql
 drop table if exists sound_source;
 create table sound_source(the_geom geometry, db_m100 double,db_m125 double,db_m160 double,db_m200 double,db_m250 double,db_m315 double,db_m400 double,db_m500 double,db_m630 double,
@@ -19,25 +20,30 @@ db_m800 double,db_m1000 double,db_m1250 double,db_m1600 double,db_m2000 double,d
 insert into sound_source values ('POINT (110 60)'::geometry, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80);
 insert into sound_source values ('POINT (26 61)'::geometry, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100);
 ```
--- Just for extending noise map zone, add 2 -inf db source point to specify a "bounding box" of triangulation zone
+
+Just for extending noise map zone, add 2 -inf db source point to specify a "bounding box" of triangulation zone
+```mysql
 INSERT INTO sound_source (the_geom, db_m100,db_m125,db_m160,db_m200,db_m250,db_m315,db_m400,db_m500,db_m630,
 db_m800,db_m1000,db_m1250,db_m1600,db_m2000,db_m2500,db_m3150,db_m4000,db_m5000) VALUES (ST_GeomFromText('POINT( -300 -300 0 )'),Log10(0),Log10(0),Log10(0),Log10(0),Log10(0),Log10(0),Log10(0),Log10(0),Log10(0),Log10(0),Log10(0),Log10(0),Log10(0),Log10(0),Log10(0),Log10(0),Log10(0),Log10(0));
 INSERT INTO sound_source (the_geom, db_m100,db_m125,db_m160,db_m200,db_m250,db_m315,db_m400,db_m500,db_m630,
 db_m800,db_m1000,db_m1250,db_m1600,db_m2000,db_m2500,db_m3150,db_m4000,db_m5000) VALUES (ST_GeomFromText('POINT( 500 500 0 )'),Log10(0),Log10(0),Log10(0),Log10(0),Log10(0),Log10(0),Log10(0),Log10(0),Log10(0),Log10(0),Log10(0),Log10(0),Log10(0),Log10(0),Log10(0),Log10(0),Log10(0),Log10(0));
--- Sound propagation from sources through buildings
--- Parameters :
--- 
--- buildings(polygons)
--- sources(points & lines)
--- sound lvl field name(string)
--- maximum propagation distance (double meter)
--- subdivision level 4^n cells(int)
--- roads width (meter)
--- densification of receivers near roads (meter)
--- maximum area of triangles (square meter). When decreasing this value, the quality of the sound map representation increases.
--- sound reflection order (int)
--- sound diffraction order (int)
--- absorption coefficient of walls ([0-1] double) 
+```
+
+Sound propagation from sources through buildings
+Parameters :
+ 
+ - buildings(polygons) 
+ - sources(points & lines)
+ - sound lvl field name(string)
+ - maximum propagation distance (double meter)
+ - subdivision level 4^n cells(int)
+ - roads width (meter)
+ - densification of receivers near roads (meter)
+ - maximum area of triangles (square meter). When decreasing this value, the quality of the sound map representation increases.
+ - sound reflection order (int)
+ - sound diffraction order (int)
+ - absorption coefficient of walls ([0-1] double) 
+```mysql
 drop table if exists tri_lvl;
 create table tri_lvl as SELECT * from BR_TriGrid(buildings,sound_source,'db_m',750,50,0,1.5,2.8,10,4,1,0.23);
 -- Use the triangle area contouring interpolation (split triangle covering level parameter)
@@ -52,3 +58,4 @@ create table multipolygon_iso as select * from ST_TABLEGEOMETRYUNION(tricontouri
 drop table if exists contouring_noise_map;
 create table contouring_noise_map as select the_geom,idiso from ST_Explode(multipolygon_iso);
 drop table multipolygon_iso purge;
+```
