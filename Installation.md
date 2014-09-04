@@ -1,5 +1,7 @@
 Download and install the **V4.0** La Rochelle – Snapshot (based on GDMS2) at http://www.orbisgis.org/download.
 
+Please note that NoiseM@p is not currently compatible with version 4.1 and later.
+
 Then open the Plugin Manager.
 ![Plug-in manager](images/orbisgis.png)
 
