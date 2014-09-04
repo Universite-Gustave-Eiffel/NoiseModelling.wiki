@@ -1,4 +1,4 @@
-Download and install the OrbisGIS **4** DAILY SNAPSHOT at http://www.orbisgis.org/download.
+Download and install the **V4.0** La Rochelle – Snapshot (based on GDMS2) at http://www.orbisgis.org/download.
 
 Then open the Plugin Manager.
 ![Plug-in manager](images/orbisgis.png)
