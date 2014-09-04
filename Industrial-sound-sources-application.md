@@ -59,3 +59,5 @@ drop table if exists contouring_noise_map;
 create table contouring_noise_map as select the_geom,idiso from ST_Explode(multipolygon_iso);
 drop table multipolygon_iso purge;
 ```
+
+![Result of sound propagation](images/industrial_noisemap.png)
