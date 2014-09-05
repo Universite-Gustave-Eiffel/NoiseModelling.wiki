@@ -6,3 +6,6 @@ NoiseM@ap is a plugin of the [OrbisGIS](http://www.orbisgis.org) software (an op
 * [[Installation]] - install OrbisGIS and the NoiseM@p plugin;
 * [[NoiseM@p-Quick-Start]] -  demonstration without input data;
 * [[SQL functions]] - Description of the SQL functions;
+
+Applications:
+* [[ ]] - using NoiseM@ap for industrial sound sources (punctual sound sources)
