@@ -16,4 +16,4 @@ Left-click on the noise map plugin, then left-click on the *Download & Start* bu
 
 You can now build a noise map.
 
-[[NoiseMap-Quick-Start]] Demonstration without input data;
+[[NoiseM@p-Quick-Start]] Demonstration without input data;
