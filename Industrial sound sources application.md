@@ -21,7 +21,7 @@ insert into sound_source values ('POINT (110 60)'::geometry, 80, 80, 80, 80, 80,
 insert into sound_source values ('POINT (26 61)'::geometry, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100);
 ```
 
-Just for extending noise map zone, add 2 -inf db source point to specify a "bounding box" of triangulation zone
+Just for extending noise map zone, add 2 "artificial" source points (with a sound power of -inf dB) to specify a "bounding box" of triangulation zone (choose the source points such as they are localized at the extremity of the bounding box):
 ```mysql
 INSERT INTO sound_source (the_geom, db_m100,db_m125,db_m160,db_m200,db_m250,db_m315,db_m400,db_m500,db_m630,
 db_m800,db_m1000,db_m1250,db_m1600,db_m2000,db_m2500,db_m3150,db_m4000,db_m5000) VALUES (ST_GeomFromText('POINT( -300 -300 0 )'),Log10(0),Log10(0),Log10(0),Log10(0),Log10(0),Log10(0),Log10(0),Log10(0),Log10(0),Log10(0),Log10(0),Log10(0),Log10(0),Log10(0),Log10(0),Log10(0),Log10(0),Log10(0));
@@ -32,13 +32,13 @@ db_m800,db_m1000,db_m1250,db_m1600,db_m2000,db_m2500,db_m3150,db_m4000,db_m5000)
 Sound propagation from sources through buildings
 Parameters :
  
- - buildings(polygons) 
- - sources(points & lines)
- - sound lvl field name(string)
+ - buildings (polygons) 
+ - sources (points & lines)
+ - sound lvl field name (string)
  - maximum propagation distance (double meter)
- - subdivision level 4^n cells(int)
+ - subdivision level 4^n cells (int)
  - roads width (meter)
- - densification of receivers near roads (meter)
+ - density of receivers near roads (meter)
  - maximum area of triangles (square meter). When decreasing this value, the quality of the sound map representation increases.
  - sound reflection order (int)
  - sound diffraction order (int)
