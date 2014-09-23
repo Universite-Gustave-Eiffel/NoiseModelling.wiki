@@ -105,5 +105,10 @@ drop table if exists ALL_DEM, BUILDINGS, DELAUN, DEM, EXPL_GRID, GRID_DEL, MULTI
 ```
 ## Result
 [![Vertical NoiseMap direct](images/thumb_cut_direct.png)](images/cut_direct.png)
+_Direct field_
+
 [![Vertical NoiseMap direct](images/thumb_cut_vdiff.png)](images/cut_vdiff.png)
+_Direct field + Diffraction on horizontal edges_
+
 [![Vertical NoiseMap direct](images/thumb_cut_vdiff_ref.png)](images/cut_vdiff_ref.png)
+_Direct field + Diffraction on horizontal edges + specular reflection_
