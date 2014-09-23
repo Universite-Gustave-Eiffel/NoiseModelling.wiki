@@ -117,3 +117,5 @@ _Direct field + Diffraction on horizontal edges_
 _Direct field + Diffraction on horizontal edges + specular reflection_
 
 ![Horizontal NoiseMap vdiff_ref](images/cut_top_view.png)
+
+_Top view, black line is vertical cut_
