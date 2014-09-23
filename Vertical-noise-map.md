@@ -9,7 +9,7 @@ INSERT INTO buildings VALUES
 drop table if exists sound_source;
 create table sound_source(the_geom geometry, db_m100 double,db_m125 double,db_m160 double,db_m200 double,db_m250 double,db_m315 double,db_m400 double,db_m500 double,db_m630 double,
 db_m800 double,db_m1000 double,db_m1250 double,db_m1600 double,db_m2000 double,db_m2500 double,db_m3150 double,db_m4000 double,db_m5000 double);
-insert into sound_source VALUES ('POINT(99 4.5 1)', 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100);
+insert into sound_source VALUES ('POINT(55 60 1)', 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100);
 INSERT INTO sound_source VALUES ('POINT( -300 -300 0 )',Log10(0),Log10(0),Log10(0),Log10(0),Log10(0),Log10(0),Log10(0),Log10(0),Log10(0),Log10(0),Log10(0),Log10(0),Log10(0),Log10(0),Log10(0),Log10(0),Log10(0),Log10(0));
 INSERT INTO sound_source VALUES ('POINT( 500 500 0 )',Log10(0),Log10(0),Log10(0),Log10(0),Log10(0),Log10(0),Log10(0),Log10(0),Log10(0),Log10(0),Log10(0),Log10(0),Log10(0),Log10(0),Log10(0),Log10(0),Log10(0),Log10(0));
 -- Create Digital elevation model using gaussian 2d function
@@ -108,10 +108,12 @@ drop table if exists ALL_DEM, BUILDINGS, DELAUN, DEM, EXPL_GRID, GRID_DEL, MULTI
 
 _Direct field_
 
-[![Vertical NoiseMap direct](images/thumb_cut_vdiff.png)](images/cut_vdiff.png)
+[![Vertical NoiseMap vdiff](images/thumb_cut_vdiff.png)](images/cut_vdiff.png)
 
 _Direct field + Diffraction on horizontal edges_
 
-[![Vertical NoiseMap direct](images/thumb_cut_vdiff_ref.png)](images/cut_vdiff_ref.png)
+[![Vertical NoiseMap vdiff_ref](images/thumb_cut_vdiff_ref.png)](images/cut_vdiff_ref.png)
 
 _Direct field + Diffraction on horizontal edges + specular reflection_
+
+![Horizontal NoiseMap vdiff_ref](images/cut_top_view.png)
