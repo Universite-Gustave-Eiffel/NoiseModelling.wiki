@@ -1,3 +1,9 @@
+This document contain an example of how to create a vertical cut by generating a grid of receivers distributed over Z plane.
+
+A hill is also created using Gaussian function.
+
+You can skip the create scene part if you already have imported data.
+
 ## Create scene
 
 ```mysql
