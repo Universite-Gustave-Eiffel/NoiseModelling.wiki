@@ -70,6 +70,11 @@ create table source2D as select ST_MAKEPOINT(ST_X(the_geom), ST_Z(the_geom)) the
 
 ## Do sound propagation
 ```groovy
+import org.orbisgis.noisemap.core.jdbc.TriangleNoiseMap;
+import org.h2gis.h2spatialapi.EmptyProgressVisitor;
+import groovy.sql.Sql;
+
+def sql = Sql.newInstance(grv_ds);
 PointNoiseMap nm = new PointNoiseMap("BUILDINGS", "SOUND_SOURCE", "RECEIVERS_CUT");
 nm.setHeightField("HEIGHT")
 nm.setDemTable("DEM");
