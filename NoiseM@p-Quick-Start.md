@@ -1,4 +1,4 @@
-This demonstration is done entirely in the SQL Window of OrbisGIS.
+This demonstration is done entirely in the SQL console of OrbisGIS.
 
 It presents the main steps for creating a noise map in a basic urban area. This demonstration does not need extra input data (geometries or traffic data), since building and road geometries, as well as traffic data, are created during the first three steps. In a "real calculation", operators should given the corresponding "real data".
 
@@ -9,8 +9,8 @@ Content of the demonstration:
  * create roads table;
  * create traffic roads table;
  * translate the roads traffic into road noise source;
- * Apply spectrum repartition on noise sources;
- * Create a vectorial noise map, with standard ISO levels (NFS 31 130 standard).
+ * apply spectrum repartition on noise sources;
+ * create a vectorial noise map, with standard ISO levels (NFS 31 130 standard).
 
 ## Create Input data
 ### Create buildings geometries
