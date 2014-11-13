@@ -12,7 +12,7 @@ Content of the demonstration:
  * apply spectrum repartition on noise sources;
  * create a vectorial noise map, with standard ISO levels (NFS 31 130 standard).
 
-## Create Input data
+## Create input data
 ### Create buildings geometries
 
 ```sql
