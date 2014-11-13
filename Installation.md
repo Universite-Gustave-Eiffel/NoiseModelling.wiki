@@ -18,7 +18,7 @@
 
 You can now build a noise map.
 
-[[NoiseM@p-Quick-Start]] Demonstration without input data;
+[[NoiseM@p-Quick-Start]] demonstration without input data;
 
 <!---
 Can't do that while noisemap is not released (require H2GIS to be released before)
