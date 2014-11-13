@@ -2,8 +2,7 @@ This demonstration is done entirely in the SQL Window of OrbisGIS.
 
 It presents the main steps for creating a noise map in a basic urban area. This demonstration does not need extra input data (geometries or traffic data), since building and road geometries, as well as traffic data, are created during the first three steps. In a "real calculation", operators should given the corresponding "real data".
 
-Note that this demonstration could be a good course material for lessons for acoustic and geomatics. Scripts are available in the source code repository
-[https://github.com/irstv/noisemap/tree/master/sampleFiles](https://github.com/irstv/noisemap/tree/master/sampleFiles)
+Note that this demonstration could be a good course material for lessons for acoustic and geomatics.
 
 Content of the demonstration:
  * create buildings table;
@@ -17,6 +16,7 @@ Content of the demonstration:
 ### Create buildings geometries
 
 ```sql
+
 -- make buildings table
 drop table if exists buildings;
 create table buildings ( the_geom GEOMETRY );
@@ -27,6 +27,7 @@ INSERT INTO buildings (the_geom) VALUES (ST_GeomFromText('MULTIPOLYGON (((20 0 0
 INSERT INTO buildings (the_geom) VALUES (ST_GeomFromText('MULTIPOLYGON (((80 30 0,80 90 0,-10 90 0,-10 70 0,60 70 0,60 30 0,80 30 0)))'));
 INSERT INTO buildings (the_geom) VALUES (ST_GeomFromText('POLYGON ((137 89 0, 137 109 0, 153 109 0, 153 89 0, 137 89 0))'));
 INSERT INTO buildings (the_geom) VALUES (ST_GeomFromText('MULTIPOLYGON (((140 0 0,230 0 0, 230 60 0, 140 60 0,140 40 0,210 40 0,210 20 0, 140 20 0, 140 0 0)))'));
+
 ```
 
 ### Create roads geometries
@@ -81,7 +82,7 @@ CREATE TABLE roads_geo_and_traffic AS select * from roads_dir_one UNION select *
 ```sql
 -- Compute the sound level for each segment of roads
 drop table if exists roads_src_global;
-CREATE TABLE roads_src_global AS SELECT the_geom,BR_EvalSource(load_speed,lightVehicleCount,heavyVehicleCount,junction_speed,max_speed,road_type,ST_Z(ST_GeometryN(ST_ToMultiPoint(the_geom),0)),ST_Z(ST_GeometryN(ST_ToMultiPoint(the_geom),1)),ST_Length(the_geom),False) as db_m from roads_geo_and_traffic;
+CREATE TABLE roads_src_global AS SELECT the_geom,BR_EvalSource(load_speed,lightVehicleCount,heavyVehicleCount,junction_speed,max_speed,road_type,ST_Z(ST_GeometryN(ST_ToMultiPoint(the_geom),1)),ST_Z(ST_GeometryN(ST_ToMultiPoint(the_geom),2)),ST_Length(the_geom),False) as db_m from roads_geo_and_traffic;
 ```
 
 ### Compute the spectrum repartition ###
@@ -143,7 +144,7 @@ Call the function BR_TriGrid to compute the propgation of sound from sound sourc
 -- sound diffraction order (int)
 -- absorption coefficient of walls ([0-1] double) 
 drop table if exists tri_lvl;
-create table tri_lvl as SELECT * from BR_TriGrid(buildings,roads_src,'db_m',750,50,0,1.5,2.8,75,2,1,0.23);
+create table tri_lvl as SELECT * from BR_TriGrid('buildings','roads_src','DB_M','',750,50,1.5,2.8,75,2,1,0.23);
 ```
 ![BR_TriGrid result](images/orbisgis_tri_lvl.png)
 
@@ -157,7 +158,8 @@ The function ST_TriangleContouring will split the triangles in the table tri_lvl
 -- iso lvls in w corresponding to dB->'45,50,55,60,65,70,75,200'
 -- the output iso will be [-inf to 45] -> 0 ]45 to 50] -> 1 etc..
 -- Theses levels corresponding to the ranges specified in the standart NF S 31 130 
-create table tricontouring_noise_map AS SELECT * from ST_TriangleContouring(tri_lvl,'db_v1','db_v2','db_v3','31622, 100000, 316227, 1000000, 3162277, 1e+7, 31622776, 1e+20');
+drop table if exists tricontouring_noise_map;
+create table tricontouring_noise_map AS SELECT * from ST_TriangleContouring('tri_lvl','w_v1','w_v2','w_v3',31622, 100000, 316227, 1000000, 3162277, 1e+7, 31622776, 1e+20);
 ```
 
 ### Merge triangles into polygons
@@ -165,17 +167,17 @@ create table tricontouring_noise_map AS SELECT * from ST_TriangleContouring(tri_
 Group triangles by iso level and merge into polygons
 ```sql
 -- Merge adjacent triangle into polygons (multiple polygon by row, for unique isoLevel and cellId key)
-create table multipolygon_iso as select * from ST_TABLEGEOMETRYUNION(tricontouring_noise_map);
-
+drop table if exists multipolygon_iso;
+create table multipolygon_iso as select ST_UNION(ST_ACCUM(the_geom)) the_geom ,idiso from tricontouring_noise_map GROUP BY IDISO, CELL_ID;
 -- Explode each row to keep only a polygon by row
 drop table if exists contouring_noise_map;
-create table contouring_noise_map as select the_geom,idiso from ST_Explode(multipolygon_iso);
-drop table multipolygon_iso purge;
+create table contouring_noise_map as select the_geom,idiso from ST_Explode('multipolygon_iso');
+drop table multipolygon_iso;
 ```
 
 The final table contouring_noise_map contain for each polygon the field iso level. For the final rendering, you must use the standard NF S 31 130 for French noise map.
 
-![Color Legend](images/NF%20S%2031%20130.png)
+![Color Legend](images/NFS-31-130.png)
 ![Tutorial Map](images/quick_start.png)
 
 You can download the style in the SE 2.0 here :
