@@ -2,7 +2,7 @@ This demonstration is done entirely in the SQL console of OrbisGIS.
 
 It presents the main steps for creating a noise map in a basic urban area. This demonstration does not need extra input data (geometries or traffic data), since building and road geometries, as well as traffic data, are created during the first three steps. In a "real calculation", operators should given the corresponding "real data".
 
-Note that this demonstration could be a good course material for lessons for acoustic and geomatics.
+Note that this demonstration could be a good course material for lessons for acoustic and geography (spatial analysis and urban planning).
 
 Content of the demonstration:
  * create buildings table;
@@ -126,7 +126,7 @@ db_m800,db_m1000,db_m1250,db_m1600,db_m2000,db_m2500,db_m3150,db_m4000,db_m5000)
 ## Create the noise map
 
 ### Sound propagation
-Call the function BR_TriGrid to compute the propgation of sound from sound sources to a Delaunay triangulation vertices.
+Call the function BR_TriGrid to compute the propagation of sound from sound sources to a Delaunay triangulation vertices.
 
 ```sql
 -- Sound propagation from sources through buildings
@@ -157,7 +157,7 @@ The function ST_TriangleContouring will split the triangles in the table tri_lvl
 -- Use the triangle area contouring interpolation (split triangle covering level parameter)
 -- iso lvls in w corresponding to dB->'45,50,55,60,65,70,75,200'
 -- the output iso will be [-inf to 45] -> 0 ]45 to 50] -> 1 etc..
--- Theses levels corresponding to the ranges specified in the standart NF S 31 130 
+-- Theses levels corresponding to the ranges specified in the standard NF S 31 130 
 drop table if exists tricontouring_noise_map;
 create table tricontouring_noise_map AS SELECT * from ST_TriangleContouring('tri_lvl','w_v1','w_v2','w_v3',31622, 100000, 316227, 1000000, 3162277, 1e+7, 31622776, 1e+20);
 ```
