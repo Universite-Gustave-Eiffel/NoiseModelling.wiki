@@ -3,9 +3,17 @@ NoiseM@ap is a plugin of the [OrbisGIS](http://www.orbisgis.org) software (an op
 [nmpb_E]: http://www.setra.developpement-durable.gouv.fr/IMG/pdf/US_0957-2A_Road_noise_predictionDTRF.pdf "Road noise prediction. Part 1 - Calculating sound emissions from road traffic, SETRA (2009)"
 [nmpb_P]: http://www.setra.developpement-durable.gouv.fr/IMG/pdf/US_0957-2A_Road_noise_predictionDTRF.pdf "Road noise prediction. Part 2 - Noise propagation computation method including meteorological effects (NMPB 2008), SETRA (2009)"
 
-* [[Installation]] - install OrbisGIS and the NoiseM@p plugin;
-* [[NoiseM@p-Quick-Start]] -  demonstration without input data;
-* [[SQL functions]] - Description of the SQL functions;
+* [[Installation|1-Installation]] - install OrbisGIS and the NoiseM@p plugin;
+* [[Quick Start|2-NoiseM@p-Quick-Start]] -  demonstration without input data;
+* [[SQL functions|3-SQL-functions]] - Description of the SQL functions;
 
 Applications:
-* [[Industrial sound sources|Industrial-sound-sources-application]] - using NoiseM@ap for industrial sound sources (punctual sound sources)
+
+* [[Industrial sound sources|4-Industrial-sound-sources-application]] - using NoiseM@ap for industrial sound sources (punctual sound sources)
+* [[Ground effect|5-Ground-effect]] - Noise map with reflection on ground
+* [[Digital elevation model|6-dem-noisemap]] - Noise map with digital elevation model
+
+Using Groovy (H2GIS or PostGIS):
+
+* [[Horizontal noise map|7-Horizontal-noisemap-groovy.md]] - Noise map with dem
+* [[Make a vertical noise map|8-Vertical-noise-map.md]] - Vertical cut of a noise map
