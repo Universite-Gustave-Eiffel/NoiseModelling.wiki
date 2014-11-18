@@ -128,21 +128,29 @@ db_m800,db_m1000,db_m1250,db_m1600,db_m2000,db_m2500,db_m3150,db_m4000,db_m5000)
 ### Sound propagation
 Call the function BR_TriGrid to compute the propagation of sound from sound sources to a Delaunay triangulation vertices.
 
+BR_PtGrid(String buildingsTable,String sourcesTable, String receiversTable, String sourcesTableSoundFieldName, String groundTypeTable, double maximumPropagationDistance, double maximumWallSeekingDistance, int soundReflectionOrder, int soundDiffractionOrder, double wallAlpha)
+
+ - **buildingsTable** table identifier that contain a geometry column of type POLYGON.
+ - **sourcesTable** table identifier that contain a geometry column of type POINT or LINESTRING.The table must contain the sound emission level in dB(A).
+ - **receiversTable** table identifier that contain the list of evaluation point of sound level. This table must contains only POINT. And optionally an integer primary key.
+ - **sourcesTableSoundFieldName** prefix identifier of the emission level column. ex 'DB_M' for columns 'DB_M100' to 'DB_M5000'.  
+ - **groundTypeTable** table identifier of the ground category table. This table must contain a geometry field of type POLYGON. And a column 'G' of type double between 0 and 1.
+ dimensionless coefficient G:
+    - Law, meadow, field of cereals G=1
+    - Undergrowth (resinous or decidious) G=1
+    - non-compacted earth G=0.7
+    - Compacted earth, track G=0.3
+    - Road surface G=0
+    - Smooth concrete G=0
+ - **maximumPropagationDistance** From a receiver, each source that are farther than this parameter are ignored. Recommended value, greater or equal to 750 meters. Greatly impacts performance and memory usage.
+ - **maximumWallSeekingDistance** From the direct propagation line source-receiver, wall farther than this parameter are ignored for reflection and diffraction. Greatly impacts performance.
+ - **soundReflectionOrder** Maximum depth of wall reflection. Greatly impacts performance. Recommended value is 2.
+ - **soundDiffractionOrder** Maximum depth of sound diffraction. Impacts performance. Recommended value is 1.
+ - **wallAlpha** Wall absorption value. Between 0 and 1. Recommended value is 0.23 for concrete.
+
+
 ```sql
 -- Sound propagation from sources through buildings
--- Parameters :
--- 
--- buildings(polygons)
--- sources(points & lines)
--- sound lvl field name(string)
--- maximum propagation distance (double meter)
--- subdivision level 4^n cells(int)
--- roads width (meter)
--- densification of receivers near roads (meter)
--- maximum area of triangles (square meter)
--- sound reflection order (int)
--- sound diffraction order (int)
--- absorption coefficient of walls ([0-1] double) 
 drop table if exists tri_lvl;
 create table tri_lvl as SELECT * from BR_TriGrid('buildings','roads_src','DB_M','',750,50,1.5,2.8,75,2,1,0.23);
 ```
