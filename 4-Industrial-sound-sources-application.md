@@ -2,7 +2,7 @@ First, define buildings geometry:
 ```mysql
 -- make buildings table
 drop table if exists buildings;
-create table buildings ( the_geom GEOMETRY );
+create table buildings ( the_geom GEOMETRY, height double );
 -- Insert 4 buildings
 INSERT INTO buildings (the_geom) VALUES (ST_GeomFromText('MULTIPOLYGON (((0 20 0,20 20 0,20 60 0,0 60 0,0 20 0)))'));
 INSERT INTO buildings (the_geom) VALUES (ST_GeomFromText('MULTIPOLYGON (((20 0 0,100 0 0, 100 20 0,20 20 0, 20 0 0)))'));
@@ -30,33 +30,43 @@ db_m800,db_m1000,db_m1250,db_m1600,db_m2000,db_m2500,db_m3150,db_m4000,db_m5000)
 ```
 
 Calculate the sound propagation from sources between buildings, with the following parameters :
- 
- - buildings (polygons) 
- - sources (points & lines)
- - sound level field name (string)
- - maximum propagation distance from the sound source (double meter)
- - subdivision level 4^n cells (int): if n=0, the whole calculation domain is consider in one step
- - roads width (meter): used only for line sources, but this parameters should be given
- - density of receivers near roads (meter): used only for line sources, but this parameters should be given
- - maximum area of receivers triangles (square meter): when decreasing this value, the quality of the sound map representation increases, but the computational time increases.
- - sound reflection order (int)
- - sound diffraction order (int)
- - absorption coefficient of walls ([0-1] double) 
+
+BR_PtGrid(String buildingsTable,String sourcesTable, String receiversTable, String sourcesTableSoundFieldName, String groundTypeTable, double maximumPropagationDistance, double maximumWallSeekingDistance, int soundReflectionOrder, int soundDiffractionOrder, double wallAlpha)
+
+ - **buildingsTable** table identifier that contain a geometry column of type POLYGON.
+ - **sourcesTable** table identifier that contain a geometry column of type POINT or LINESTRING.The table must contain the sound emission level in dB(A).
+ - **receiversTable** table identifier that contain the list of evaluation point of sound level. This table must contains only POINT. And optionally an integer primary key.
+ - **sourcesTableSoundFieldName** prefix identifier of the emission level column. ex 'DB_M' for columns 'DB_M100' to 'DB_M5000'.  
+ - **groundTypeTable** table identifier of the ground category table. This table must contain a geometry field of type POLYGON. And a column 'G' of type double between 0 and 1.
+ dimensionless coefficient G:
+    - Law, meadow, field of cereals G=1
+    - Undergrowth (resinous or decidious) G=1
+    - non-compacted earth G=0.7
+    - Compacted earth, track G=0.3
+    - Road surface G=0
+    - Smooth concrete G=0
+ - **maximumPropagationDistance** From a receiver, each source that are farther than this parameter are ignored. Recommended value, greater or equal to 750 meters. Greatly impacts performance and memory usage.
+ - **maximumWallSeekingDistance** From the direct propagation line source-receiver, wall farther than this parameter are ignored for reflection and diffraction. Greatly impacts performance.
+ - **soundReflectionOrder** Maximum depth of wall reflection. Greatly impacts performance. Recommended value is 2.
+ - **soundDiffractionOrder** Maximum depth of sound diffraction. Impacts performance. Recommended value is 1.
+ - **wallAlpha** Wall absorption value. Between 0 and 1. Recommended value is 0.23 for concrete.
+
 ```mysql
 drop table if exists tri_lvl;
-create table tri_lvl as SELECT * from BR_TriGrid(buildings,sound_source,'db_m',750,50,0,1.5,2.8,10,4,1,0.23);
+create table tri_lvl as SELECT * from BR_TriGrid('BUILDINGS','SOUND_SOURCE','DB_M','',750,50,1.5,2.8,75,2,1,0.23);
 -- Use the triangle area contouring interpolation (split triangle covering level parameter)
 -- iso lvls in w corresponding to dB->'45,50,55,60,65,70,75,200'
 -- the output iso will be [-inf to 45] -> 0 ]45 to 50] -> 1 etc..
 -- Theses levels corresponding to the ranges specified in the standart NF S 31 130
-create table tricontouring_noise_map AS SELECT * from ST_TriangleContouring(tri_lvl,'db_v1','db_v2','db_v3','31622, 100000, 316227, 1000000, 3162277, 1e+7, 31622776, 1e+20');
+drop table if exists tricontouring_noise_map;
+create table tricontouring_noise_map AS SELECT * from ST_TriangleContouring('tri_lvl','w_v1','w_v2','w_v3',31622, 100000, 316227, 1000000, 3162277, 1e+7, 31622776, 1e+20);
 -- Merge adjacent triangle into polygons (multiple polygon by row, for unique isoLevel and cellId key)
--- Merge triangle together to reduce the number of rows
-create table multipolygon_iso as select * from ST_TABLEGEOMETRYUNION(tricontouring_noise_map);
+drop table if exists multipolygon_iso;
+create table multipolygon_iso as select ST_UNION(ST_ACCUM(the_geom)) the_geom ,idiso from tricontouring_noise_map GROUP BY IDISO, CELL_ID;
 -- Explode each row to keep only a polygon by row
 drop table if exists contouring_noise_map;
-create table contouring_noise_map as select the_geom,idiso from ST_Explode(multipolygon_iso);
-drop table multipolygon_iso purge;
+create table contouring_noise_map as select the_geom,idiso from ST_Explode('multipolygon_iso');
+drop table multipolygon_iso;
 ```
 
 ![Result of sound propagation](images/industrial_noisemap.png)
