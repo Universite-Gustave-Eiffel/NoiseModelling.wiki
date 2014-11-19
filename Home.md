@@ -15,5 +15,5 @@ Applications:
 
 Using Groovy (H2GIS or PostGIS):
 
-* [[Horizontal noise map|7-Horizontal-noisemap-groovy.md]] - Noise map with dem
-* [[Make a vertical noise map|8-Vertical-noise-map.md]] - Vertical cut of a noise map
+* [[Horizontal noise map|7-Horizontal-noisemap-groovy]] - Noise map with dem
+* [[Make a vertical noise map|8-Vertical-noise-map]] - Vertical cut of a noise map
