@@ -1,7 +1,7 @@
 This script require the loading of LANDCOVER2000 shapefile available on [Github source](https://github.com/irstv/noisemap/tree/master/noisemap-h2/src/test/resources/org/orbisgis/noisemap/h2/)
 
 
-```mysql
+```sql
 drop table if exists buildings;
 create table buildings(gid serial, the_geom polygon, height double);
 insert into buildings values (null, 'POLYGON ((183945 2428977, 183963 2429007, 183943 2429019, 183936 2429008, 183947 2429003,
@@ -83,3 +83,12 @@ drop table if exists contouring_noise_map;
 create table contouring_noise_map as select the_geom,idiso from ST_Explode('multipolygon_iso');
 drop table multipolygon_iso;
 ```
+
+![Color Legend](images/NFS-31-130.png)
+![without_ground_effect](images/without_ground_effect.png)
+![with_ground_effect](images/with_ground_effect.png)
+*without ground effect(left) with ground effect(right)*
+
+![Color Legend](images/legend_landcover.png)
+![land cover regions](images/ground_effect_landcover.png)
+*land cover regions*
