@@ -84,11 +84,8 @@ create table contouring_noise_map as select the_geom,idiso from ST_Explode('mult
 drop table multipolygon_iso;
 ```
 
-![Color Legend](images/NFS-31-130.png)
-![without_ground_effect](images/without_ground_effect.png)
-![with_ground_effect](images/with_ground_effect.png)
+![Color Legend](images/NFS-31-130.png) ![without_ground_effect](images/without_ground_effect.png) ![with_ground_effect](images/with_ground_effect.png)
 *without ground effect(left) with ground effect(right)*
 
-![Color Legend](images/legend_landcover.png)
-![land cover regions](images/ground_effect_landcover.png)
+![Color Legend](images/legend_landcover.png) ![land cover regions](images/ground_effect_landcover.png)
 *land cover regions*
