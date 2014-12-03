@@ -41,6 +41,6 @@ The noise propagation module requires the following information:
     - Compacted earth, track G=0.3
     - Road surface G=0
     - Smooth concrete G=0
- - Digital elevation model. A cloud of `X,Y,Z` points
- - Buildings polygons (`X,Y,Z` envelopes with Z being the bottom of wall) and height of building
- - Road geometry with **noise emission level** at each frequency band
+- Digital elevation model. A cloud of `X,Y,Z` points
+- Buildings polygons (`X,Y,Z` envelopes with Z being the bottom of wall) and height of building
+- Road geometry with **noise emission level** at each frequency band
