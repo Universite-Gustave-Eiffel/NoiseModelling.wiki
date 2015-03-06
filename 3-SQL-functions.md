@@ -153,7 +153,6 @@ BR_PtGrid(String buildingsTable,String sourcesTable, String receiversTable, Stri
     - Compacted earth, track G=0.3
     - Road surface G=0
     - Smooth concrete G=0
- - **demTable** table identifier that contain the digital elevation model. A geometry column of type POINT with X,Y and Z value.    
  - **maximumPropagationDistance** From a receiver, each source that are farther than this parameter are ignored. Recommended value, greater or equal to 750 meters. Greatly impacts performance and memory usage.
  - **maximumWallSeekingDistance** From the direct propagation line source-receiver, wall farther than this parameter are ignored for reflection and diffraction. Greatly impacts performance.
  - **soundReflectionOrder** Maximum depth of wall reflection. Greatly impacts performance. Recommended value is 2.
@@ -177,6 +176,7 @@ BR_PtGrid3D(String buildingsTable, String heightFieldName,String sourcesTable, S
     - Compacted earth, track G=0.3
     - Road surface G=0
     - Smooth concrete G=0
+ - **demTable** table identifier that contain the digital elevation model. A geometry column of type POINT with X,Y and Z value.    
  - **maximumPropagationDistance** From a receiver, each source that are farther than this parameter are ignored. Recommended value, greater or equal to 750 meters. Greatly impacts performance and memory usage.
  - **maximumWallSeekingDistance** From the direct propagation line source-receiver, wall farther than this parameter are ignored for reflection and diffraction. Greatly impacts performance.
  - **soundReflectionOrder** Maximum depth of wall reflection. Greatly impacts performance. Recommended value is 2.
