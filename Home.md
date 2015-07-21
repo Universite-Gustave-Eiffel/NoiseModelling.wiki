@@ -11,9 +11,9 @@ Applications:
 
 * [[Industrial sound sources|4-Industrial-sound-sources-application]] - using NoiseM@ap for industrial sound sources (punctual sound sources)
 * [[Ground effect|5-Ground-effect]] - Noise map with reflection on ground
-* [[Digital elevation model|6-dem-noisemap]] - Noise map with digital elevation model
+* [[Digital elevation model|6 Modelling-noise-barriers]] - Noise map with digital elevation model
 
 Using Groovy (H2GIS or PostGIS):
 
-* [[Horizontal noise map|7-Horizontal-noisemap-groovy]] - Noise map with dem
+* [[Horizontal noise map|7-Horizontal-noise-map]] - Noise map with dem
 * [[Make a vertical noise map|8-Vertical-noise-map]] - Vertical cut of a noise map
