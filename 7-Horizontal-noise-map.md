@@ -35,6 +35,9 @@ create table dem as select d.the_geom, d.Z from all_dem d where (select COUNT(*)
 ```
 
 ## Launch sound propagation and triangulation:
+
+Please not that the following code is a Groovy language script, **this is not SQL**. In order to use it under OrbisGIS you have to install the plugin Groovy using the plugin manager.
+
 ```groovy
 import org.orbisgis.noisemap.core.jdbc.TriangleNoiseMap;
 import org.h2gis.h2spatialapi.EmptyProgressVisitor;
@@ -44,7 +47,7 @@ def sql = Sql.newInstance(grv_ds);
 
 TriangleNoiseMap nm = new TriangleNoiseMap("result", "BATI_HAUTEUR", "SOURCE_SOURCE_2002_MERGED");
 nm.setHeightField("HAUTEUR")
-//nm.setDemTable("DEM");
+nm.setDemTable("DEM");
 nm.setSoundDiffractionOrder(1);
 nm.setSoundReflectionOrder(2);
 //nm.setMaximumArea(30);
