@@ -1,6 +1,6 @@
 ## OrbisGIS with internet access
 
-1. [Download and run the V5.0 Molene – Snapshot (based on H2GIS)](http://www.orbisgis.org/download).
+1. [Download and run the V5.1 Molene – Snapshot (based on H2GIS)](http://orbisgis.org/#download).
 
 2. Then, open the Plugin Manager.
 ![Plug-in manager](images/orbisgis.png)
