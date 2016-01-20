@@ -1,4 +1,14 @@
-## OrbisGIS with internet access
+## Release version of NoiseMap
+
+You can try NoiseMap using an old version of OrbisGIS in a ready package published here:
+
+https://github.com/Ifsttar/NoiseMap/releases/download/2.0.0/orbisgis.zip
+
+You have to install **Java** from version 7 (Greater is ok)
+
+Just unzip the file orbisgis.zip and run the file named **orbisgis.jar** . 
+
+## Latest OrbisGIS with internet access
 
 1. [Download and run the V5.1 Molene – Snapshot (based on H2GIS)](http://orbisgis.org/#download).
 
