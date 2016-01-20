@@ -12,7 +12,7 @@ You can now build a noise map.
 
 You are ready to skip to the next tutorial
 
-[[NoiseM@p-Quick-Start]] demonstration without input data;
+[[2-NoiseM@p-Quick-Start]] demonstration without input data;
 
 ## Or latest OrbisGIS with internet access
 
@@ -34,7 +34,7 @@ You are ready to skip to the next tutorial
 
 You can now build a noise map.
 
-[[NoiseM@p-Quick-Start]] demonstration without input data;
+[[2-NoiseM@p-Quick-Start]] demonstration without input data;
 
 <!---
 Can't do that while noisemap is not released (require H2GIS to be released before)
