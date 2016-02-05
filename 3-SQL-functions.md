@@ -139,6 +139,8 @@ BR_TriGrid3D(String buildingsTable, String heightFieldName, String sourcesTable,
 
 ## BR_PtGrid
 
+Sound propagation but the user provide the receiver coordinate (receiversTable). This receiver table must provide an integer primary key in order to be linked with the result table that provide a corresponding identifier.
+
 BR_PtGrid(String buildingsTable,String sourcesTable, String receiversTable, String sourcesTableSoundFieldName, String groundTypeTable,String demTable, double maximumPropagationDistance, double maximumWallSeekingDistance, int soundReflectionOrder, int soundDiffractionOrder, double wallAlpha)
 
  - **buildingsTable** table identifier that contain a geometry column of type POLYGON.
@@ -160,6 +162,8 @@ BR_PtGrid(String buildingsTable,String sourcesTable, String receiversTable, Stri
  - **wallAlpha** Wall absorption value. Between 0 and 1. Recommended value is 0.23 for concrete.
 
 ## BR_PtGrid3D
+
+Sound propagation but the user provide the receiver coordinate (receiversTable). This receiver table must provide an integer primary key in order to be linked with the result table that provide a corresponding identifier.
 
 BR_PtGrid3D(String buildingsTable, String heightFieldName,String sourcesTable, String receiversTable, String sourcesTableSoundFieldName, String groundTypeTable, double maximumPropagationDistance, double maximumWallSeekingDistance, int soundReflectionOrder, int soundDiffractionOrder, double wallAlpha)
 
