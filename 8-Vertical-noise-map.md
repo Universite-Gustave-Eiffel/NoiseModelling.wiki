@@ -69,35 +69,14 @@ create table source2D as select ST_MAKEPOINT(ST_X(the_geom), ST_Z(the_geom)) the
 ```
 
 ## Do sound propagation
-```groovy
-import org.orbisgis.noisemap.core.jdbc.PointNoiseMap;
-import org.h2gis.h2spatialapi.EmptyProgressVisitor;
-import groovy.sql.Sql;
-
-def sql = Sql.newInstance(grv_ds);
-PointNoiseMap nm = new PointNoiseMap("BUILDINGS", "SOUND_SOURCE", "RECEIVERS_CUT");
-nm.setHeightField("HEIGHT")
-nm.setDemTable("DEM");
-nm.setSoundDiffractionOrder(0);
-nm.setSoundReflectionOrder(0);
-nm.setComputeVerticalDiffraction(false);
-def result = null
-sql.cacheConnection() { connection ->
-     nm.initialize(connection, new EmptyProgressVisitor());
-     result = nm.evaluateCell(connection, 0, 0, new EmptyProgressVisitor());
-}
-// Create table
-// Create table
-sql.execute("DROP TABLE IF EXISTS RECEIVER_LVL")
-sql.execute("CREATE TABLE RECEIVER_LVL(GID integer, db numeric)")
-for( pt in result) {
-     sql.execute("INSERT INTO RECEIVER_LVL VALUES (?,?);",pt.getReceiverRecordRow(), pt.getReceiverLvl())
-}
+```sql
+drop table if exists RECEIVER_LVL;
+create table RECEIVER_LVL as select * from BR_PTGRID3D('BUILDINGS','HEIGHT','SOUND_SOURCE','RECEIVERS_CUT','DB_M','','DEM',750,50,2,1,0.23);
 ```
 ## Create noise map
 ```mysql
 drop table if exists receiver_cloud,delaun;
-create table receiver_cloud(the_geom POINT) as select ST_MAKEPOINT(ST_X(the_geom), ST_Z(the_geom), db) the_geom from RECEIVER_LVL A JOIN RECEIVERS_CUT B ON A.GID = B.GID;
+create table receiver_cloud(the_geom POINT) as select ST_MAKEPOINT(ST_X(the_geom), ST_Z(the_geom), W) the_geom from RECEIVER_LVL A JOIN RECEIVERS_CUT B ON A.GID = B.GID;
 -- delaunay fail if scan line starts with multiple points
 insert into receiver_cloud values ((SELECT ST_UPDATEZ(ST_TRANSLATE(ST_POINTN(ST_TOMULTILINE(ST_EXTENT(the_geom)),1),-1,1),0) from receiver_cloud));
 create table delaun as select ST_DELAUNAY(ST_ACCUM(the_geom)) the_geom from receiver_cloud;
