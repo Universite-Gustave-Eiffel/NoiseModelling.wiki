@@ -94,6 +94,10 @@ create table contouring_noise_map as select the_geom,idiso from ST_Explode('MULT
 drop table if exists ALL_DEM, BUILDINGS, DELAUN, DEM, EXPL_GRID, GRID_DEL, MULTIPOLYGON_ISO, PROPA_LINE, PROPA_LINE_INTERS, RECEIVERS_CUT, RECEIVER_CLOUD, RECEIVER_LVL, SOUND_SOURCE, TRICONTOURING_NOISE_MAP;
 ```
 ## Result
+
+You can download the style in the SE 2.0 here :
+[NFS-31-130.se](styles/NFS-31-130.se "NFS 31-130")
+
 [![Vertical NoiseMap direct](images/thumb_cut_direct.png)](images/cut_direct.png)
 
 _Direct field_
