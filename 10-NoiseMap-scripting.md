@@ -12,7 +12,9 @@ Unzip the file orbisgis.zip
 
 You have to download and unzip the Groovy binary on your system http://groovy-lang.org
 
-The following Groovy script run the Quick-Start sample with the evaluation of specific point:
+Create a new file in the root orbisgis folder containing the following Groovy script:
+
+It run the Quick-Start sample with the evaluation of specific point.
 
 ```groovy
 // Sample groovy script
