@@ -12,7 +12,7 @@ Unzip the file orbisgis.zip
 
 You have to download and unzip the Groovy binary on your system http://groovy-lang.org
 
-Create a new file in the root orbisgis folder containing the following Groovy script:
+Create a new file "noisemap_script.groovy" in the root orbisgis folder containing the following Groovy script:
 
 It run the Quick-Start sample with the evaluation of specific point.
 
