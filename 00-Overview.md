@@ -10,3 +10,24 @@ The noise calculation method implemented within the NoiseM@ap plugin is based on
 
 Most of algorithms within the NoiseM@ap plugin, mainly for the calculation of the sound propagation, are based on spatial analysis methods which allow to optimize and to reduce the complexity of the sound propagation path search in urban areas. Each part of the computation process has been split in several SQL functions thanks to the H2GIS datatabase available within OrbisGIS. This open tool-box help the user to produce noise maps beyond the limitation of a monolithic computation software. However, the GIS environment allows to produce noise results with a high level of graphical representation, by coupling if necessary with other geospatial databases such as demographic data. For example, using GIS analysis methods, the user can easily compute a map of population exposure. 
 
+# Architecture
+
+NoiseM@p consists of two separated parts: **NoiseM@p core** and **NoiseM@p plugin**.
+
+## NoiseM@p core
+
+The **NoiseM@p core** contains the main processes to compute the sound level and to produce noise maps. The first part is related to the evaluation of the noise emission, by considering light and heavy vehicles, as well as trolley cars (road noise). The second part consists in evaluating the noise propagation from sources to receivers, according to the standard model described below. The main inputs of the propagation model are:
+* an array of sounds sources defined by a geometry (lines or points) and a sound power for each third octave band from 100 Hz to 5000 Hz,
+* an array of buildings (2D geometry),
+* a list of calculation parameters, like the order of reflection and diffraction, wall absorption, maximum propagation distance... that are needed for the calculation of the sound attenuation between sources and the receivers.
+
+This module written in JAVA is exposed as a set of SQL functions to the OrbisGIS software. It uses the relational database management system (RDMS) H2 and its spatial extension called H2GIS.
+
+## NoiseM@p plugin
+
+The **NoiseM@p plugin** offers an unique way to connect the NoiseM@p core processes within the OrbisGIS software, available as SQL functions. These functions are manipulated in a graphical user interface console that enables you to execute NoiseM@p commands. This console also proposes a number of features for helping with, code formatting, code writting (auto-completion, tooltips)...
+
+However, the main added value is related to the GIS capabilities, such as map viewing, cartography, data edition, database access, which allowto interact with the input and output data. For example, the user can easily post-process the output data through the built-ins OrbisGIS functions, in order to:
+* interpolate the receivers levels to build a continuous noise map (ISO levels),
+* establish a spatial statistical study of the results in association with external data to compute population exposure,
+* publish intermediate or final results as files and/or over networks services thanks to the OGC standards supported by OrbisGIS.
