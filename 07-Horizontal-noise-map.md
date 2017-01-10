@@ -1,4 +1,4 @@
-## Sql create demonstration input data
+## Create input data for demonstration
 ```sql
 -- make buildings table
 drop table if exists buildings;
@@ -34,7 +34,7 @@ create spatial index on buildings(the_geom);
 create table dem as select d.the_geom, d.Z from all_dem d where (select COUNT(*) near from buildings b where d.the_geom && b.the_geom AND ST_DISTANCE(d.the_geom, b.the_geom) < 1) = 0;
 ```
 
-## Launch sound propagation and triangulation:
+## Launch sound propagation and triangulation
 
 Please not that the following code is a Groovy language script, **this is not SQL**. In order to use it under OrbisGIS you have to install the plugin Groovy using the plugin manager.
 
