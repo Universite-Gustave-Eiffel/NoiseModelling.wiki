@@ -3,19 +3,19 @@ NoiseM@p is a plugin of the [OrbisGIS](http://www.orbisgis.org) software (an ope
 [nmpb_E]: http://www.setra.developpement-durable.gouv.fr/IMG/pdf/US_0957-2A_Road_noise_predictionDTRF.pdf "Road noise prediction. Part 1 - Calculating sound emissions from road traffic, SETRA (2009)"
 [nmpb_P]: http://www.setra.developpement-durable.gouv.fr/IMG/pdf/US_0957-2A_Road_noise_predictionDTRF.pdf "Road noise prediction. Part 2 - Noise propagation computation method including meteorological effects (NMPB 2008), SETRA (2009)"
 
-* [[Overview|00-Overview]] - an overview of the project history and of the plugin architecture;
-* [[Installation|01-Installation]] - install OrbisGIS and the NoiseM@p plugin;
-* [[Quick Start|02-NoiseM@p-Quick-Start]] -  demonstration without input data;
-* [[SQL functions|03-SQL-functions]] - Description of the SQL functions;
+* [[Overview|00-Overview]] - An overview of the project history and of the plugin architecture
+* [[Installation|01-Installation]] - Install OrbisGIS and the NoiseM@p plugin
+* [[Quick Start|02-NoiseM@p-Quick-Start]] - Demonstration without input data
+* [[SQL functions|03-SQL-functions]] - Description of the SQL functions
 
 Applications:
 
-* [[Industrial sound sources|04-Industrial-sound-sources-application]] - using NoiseM@ap for industrial sound sources (punctual sound sources)
-* [[Ground effect|05-Ground-effect]] - Noise map with reflection on ground
-* [[Digital elevation model|06 Modelling-barrier-using-digital-elevation-model]] - Noise map with digital elevation model
+* [[Industrial sound sources|04-Industrial-sound-sources-application]] - Use NoiseM@ap for industrial sound sources (punctual sound sources)
+* [[Ground effect|05-Ground-effect]] - Consider ground reflection in calculation
+* [[Digital elevation model|06 Modelling-barrier-using-digital-elevation-model]] - Make noise map with digital elevation model
 * [[Using OpenStreetMap|09-Using-data-from-OpenStreetMap]] - Use geospatial data from OpenStreetMap
 
 Using Groovy (H2GIS or PostGIS):
 
-* [[Horizontal noise map|07-Horizontal-noise-map]] - Noise map with dem
-* [[Make a vertical noise map|08-Vertical-noise-map]] - Vertical cut of a noise map
+* [[Horizontal noise map|07-Horizontal-noise-map]] - Make a horizontal noise map
+* [[Vertical noise map|08-Vertical-noise-map]] - Make a vertical cut of a noise map
