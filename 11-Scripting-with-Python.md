@@ -28,7 +28,7 @@ This command will run H2 database in server mode. Python will connect to it usin
 
 The python script is available here:
 
-[[scripts/noisemap1.py|noisemap1.py]]
+[noisemap1.py](scripts/noisemap1.py)
 
 Save the following script as noisemap1.py file.
 
