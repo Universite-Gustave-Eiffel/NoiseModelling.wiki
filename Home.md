@@ -19,3 +19,8 @@ Using Groovy (H2GIS or PostGIS):
 
 * [[Horizontal noise map|07-Horizontal-noise-map]] - Make a horizontal noise map
 * [[Vertical noise map|08-Vertical-noise-map]] - Make a vertical cut of a noise map
+* [[Scripting|10-NoiseMap-scripting]] - Make noisemap without Graphical User Interface
+
+Using Python (H2GIS):
+
+* [[Scripting|11-Scripting-with-Python]] - Make noisemap without Graphical User Interface
