@@ -23,4 +23,4 @@ Using Groovy (H2GIS or PostGIS):
 
 Using Python (H2GIS):
 
-* [[Scripting|11-Scripting-with-Python]] - Make noisemap without Graphical User Interface
+* [[Scripting|11-Scripting-with-Python]] - Use NoiseMap without Graphical User Interface
