@@ -14,14 +14,14 @@ Applications:
 
 * [[Industrial sound sources|04-Industrial-sound-sources-application]] - Use NoiseModelling for industrial sound sources (punctual sound sources)
 * [[Ground effect|05-Ground-effect]] - Consider ground reflection in calculation
-* [[Digital elevation model|06 Modelling-barrier-using-digital-elevation-model]] - Make noise map with digital elevation model
 * [[Using OpenStreetMap|09-Using-data-from-OpenStreetMap]] - Use geospatial data from OpenStreetMap
+* [[Horizontal noise map|07-Horizontal-noise-map]] - Make a horizontal noise map
+* [[Vertical noise map|08-Vertical-noise-map]] - Make a vertical cut of a noise map
 
 Using Groovy (H2GIS or PostGIS):
 
-* [[Horizontal noise map|07-Horizontal-noise-map]] - Make a horizontal noise map
-* [[Vertical noise map|08-Vertical-noise-map]] - Make a vertical cut of a noise map
-* [[Scripting with Groovy|10-NoiseMap-scripting]] - Use NoiseModelling without Graphical User Interface
+* [[Digital elevation model|06 Modelling-barrier-using-digital-elevation-model]] - Make noise map with digital elevation model
+* [[Scripting with Groovy|10-Scripting-with-Groovy]] - Use NoiseModelling without Graphical User Interface
 
 Using Python (H2GIS):
 
