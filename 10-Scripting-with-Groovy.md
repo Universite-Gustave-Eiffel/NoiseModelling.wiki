@@ -1,10 +1,10 @@
-It is possible to run NoiseMap without using OrbisGIS.
+It is possible to run NoiseModelling without using OrbisGIS.
 
-The following sample demonstrate the use of the Groovy scripting language to command the execution of NoiseMap. The advantage is the ability to run it on dedicated server without X11.
+The following sample demonstrate the use of the Groovy scripting language to command the execution of NoiseModelling  The advantage is the ability to run it on dedicated server without X11.
 
-A ready package published here contain all usefull dependencies:
+A ready package published here contain all useful dependencies:
 
-https://github.com/Ifsttar/NoiseMap/releases/download/2.0.0/orbisgis.zip
+https://github.com/Ifsttar/NoiseModelling/releases/download/2.0.0/orbisgis.zip
 
 You have to install **Java** from version 7 (Greater is ok)
 
@@ -12,7 +12,7 @@ Unzip the file orbisgis.zip
 
 You have to download and unzip the Groovy binary on your system http://groovy-lang.org
 
-Create a new file "noisemap_script.groovy" in the root orbisgis folder containing the following Groovy script:
+Create a new file "noisemodelling_script.groovy" in the root orbisgis folder containing the following Groovy script:
 
 It run the Quick-Start sample with the evaluation of specific point.
 
@@ -82,12 +82,12 @@ try {
 ```
 
 The input.sql file has been copied from:
-https://github.com/Ifsttar/NoiseMap/blob/master/sampleFiles/noisemap_1_input_data.sql
-https://github.com/Ifsttar/NoiseMap/blob/master/sampleFiles/noisemap_2_traffic_to_noise_source.sql
+https://github.com/Ifsttar/NoiseModelling/blob/master/sampleFiles/noisemap_1_input_data.sql
+https://github.com/Ifsttar/NoiseModelling/blob/master/sampleFiles/noisemap_2_traffic_to_noise_source.sql
 
 In order to run it using groovy you have to specify the location of Jar dependencies:
 ```sh
-groovy -cp bundle/commons-compress-1.9.jar:bin/cts-1.3.3.jar:bin/spatial-utilities-1.2.0.jar:bundle/h2.jar:bin/h2spatial-api-1.2.0.jar:bundle/h2spatial-ext.jar:bundle/h2spatial.jar:bundle/h2network.jar:bundle/h2drivers.jar:bundle/jackson-core.jar:bundle/java-network-analyzer.jar:bundle/jgrapht-core.jar:bin/jts-1.13.jar:bundle/org.orbisgis.noisemap-core.jar:bundle/org.orbisgis.noisemap-h2.jar:bundle/postgis-jts-osgi.jar:bin/slf4j-api-1.6.0.jar:bin/slf4j-log4j12-1.6.0.jar:bundle/jdelaunay.jar:bin/log4j-1.2.16.jar noisemap_script.groovy
+groovy -cp bundle/commons-compress-1.9.jar:bin/cts-1.3.3.jar:bin/spatial-utilities-1.2.0.jar:bundle/h2.jar:bin/h2spatial-api-1.2.0.jar:bundle/h2spatial-ext.jar:bundle/h2spatial.jar:bundle/h2network.jar:bundle/h2drivers.jar:bundle/jackson-core.jar:bundle/java-network-analyzer.jar:bundle/jgrapht-core.jar:bin/jts-1.13.jar:bundle/org.orbisgis.noisemap-core.jar:bundle/org.orbisgis.noisemap-h2.jar:bundle/postgis-jts-osgi.jar:bin/slf4j-api-1.6.0.jar:bin/slf4j-log4j12-1.6.0.jar:bundle/jdelaunay.jar:bin/log4j-1.2.16.jar noisemodelling_script.groovy
 ```
 
 The result in this sample is printed, but you can also use the SQL function BR_PTGRID and save the table result as a shape file using a driver http://www.h2gis.org/docs/1.2/h2drivers/
