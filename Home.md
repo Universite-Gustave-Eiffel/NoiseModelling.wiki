@@ -7,7 +7,7 @@ NoiseModelling is a plugin of the [OrbisGIS](http://www.orbisgis.org) software (
 
 * [[Overview|00-Overview]] - An overview of the project history and of the plugin architecture
 * [[Installation|01-Installation]] - Install OrbisGIS and the NoiseModelling plugin
-* [[Quick Start|02-NoiseMap-Quick-Start]] - Demonstration without input data
+* [[Quick Start|02-Quick-Start]] - Demonstration without input data
 * [[SQL functions|03-SQL-functions]] - Description of the SQL functions
 
 Applications:
