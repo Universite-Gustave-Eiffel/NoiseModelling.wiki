@@ -23,7 +23,7 @@ The **NoiseModelling core** contains the main processes to compute the sound lev
 
 This module written in JAVA is exposed as a set of SQL functions to the OrbisGIS software. It uses the relational database management system (RDMS) H2 and its spatial extension called H2GIS.
 
-## NoiseM@p plugin
+## NoiseModelling plugin
 
 The **NoiseModelling plugin** offers an unique way to connect the NoiseModelling core processes within the OrbisGIS software, available as SQL functions. These functions are manipulated in a graphical user interface console that enables you to execute NoiseModelling commands. This console also proposes a number of features for helping with, code formatting, code writting (auto-completion, tooltips)...
 
