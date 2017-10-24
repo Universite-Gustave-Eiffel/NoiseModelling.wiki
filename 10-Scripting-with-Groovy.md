@@ -4,7 +4,7 @@ The following sample demonstrate the use of the Groovy scripting language to com
 
 A ready package published here contain all useful dependencies:
 
-https://github.com/Ifsttar/NoiseModelling/releases/download/2.0.0/orbisgis.zip
+https://github.com/Ifsttar/NoiseModelling/releases/download/2.0.1.SNAPSHOT/orbisgis-5.0.1-noisemap-2.0.1.SNAPSHOT.zip
 
 You have to install **Java** from version 7 (Greater is ok)
 
