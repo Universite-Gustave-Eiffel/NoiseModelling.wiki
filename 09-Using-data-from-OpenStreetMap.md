@@ -135,7 +135,7 @@ BR_SpectrumRepartition(5000,1,db_m) as db_m5000 from roads_src_global;
 -- Compute only 750m inside the defined source input envelope 
 drop table if exists tri_lvl;
 create table tri_lvl as SELECT * from
-BR_TriGrid((select st_expand(st_envelope(st_accum(the_geom)), -750, - 750) the_geom from ROADS_SRC),'buildings','roads_src','DB_M','',750,50,1.5,2.8,75,0,0,0.23);
+BR_TriGrid((select st_envelope(st_accum(the_geom)) the_geom from ROADS_SRC),'buildings','roads_src','DB_M','',750,50,1.5,2.8,75,0,0,0.23);
 
 -- Use the triangle area contouring interpolation (split triangle covering level parameter)
 -- iso lvls in w corresponding to dB->'45,50,55,60,65,70,75,200'
