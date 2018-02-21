@@ -31,7 +31,7 @@ FROM (SELECT (SELECT ST_ACCUM(THE_GEOM) THE_GEOM FROM (SELECT N.ID_NODE, N.THE_G
  AND ST_NUMGEOMETRIES(THE_GEOM) > 2;
 -- simplifiy and merge building (in order to reduce computation time and fix geometry issues)
 drop table if exists BUILDINGS_SIMP_MERGE;
-create table BUILDINGS_SIMP_MERGE as select ST_SIMPLIFYPRESERVETOPOLOGY(ST_BUFFER(ST_UNION(ST_ACCUM(the_geom)), 0),1) the_geom from BUILDINGS_RAW;
+create table BUILDINGS_SIMP_MERGE as select ST_precisionreducer(ST_SIMPLIFYPRESERVETOPOLOGY(ST_buffer(ST_UNION(ST_ACCUM(the_geom)),0),0.1),1) the_geom from BUILDINGS_RAW;
 drop table if exists buildings;
 create table buildings(id serial, the_geom polygon) as select null, the_geom from st_explode('BUILDINGS_SIMP_MERGE');
 ```
@@ -61,7 +61,7 @@ WHERE WT.ID_TAG = T.ID_TAG AND T.TAG_KEY IN ('highway');
 DROP TABLE IF EXISTS MAP_ROADS_GEOM;
 -- Make roads lines and convert coordinates from angle to meter
 -- EPSG 32630 is UTM 30-N http://spatialreference.org/ref/epsg/wgs-84-utm-zone-30n/ 
-CREATE TABLE MAP_ROADS_GEOM AS SELECT ID_WAY, ST_TRANSFORM(ST_SETSRID(ST_MAKELINE(THE_GEOM), 4326), 32630) THE_GEOM, HIGHWAY_TYPE T FROM (SELECT (SELECT 
+CREATE TABLE MAP_ROADS_GEOM AS SELECT ID_WAY, ST_precisionreducer(ST_SIMPLIFYPRESERVETOPOLOGY(ST_buffer(ST_TRANSFORM(ST_SETSRID(ST_MAKELINE(THE_GEOM), 4326), 32630),0.1),1) THE_GEOM, HIGHWAY_TYPE T FROM (SELECT (SELECT 
 ST_ACCUM(THE_GEOM) THE_GEOM FROM (SELECT N.ID_NODE, N.THE_GEOM,WN.ID_WAY IDWAY FROM MAP_NODE 
 N,MAP_WAY_NODE WN WHERE N.ID_NODE = WN.ID_NODE ORDER BY WN.NODE_ORDER) WHERE  IDWAY = W.ID_WAY) 
 THE_GEOM ,W.ID_WAY, B.HIGHWAY_TYPE FROM MAP_WAY W,MAP_ROADS B WHERE W.ID_WAY = B.ID_WAY) GEOM_TABLE;
