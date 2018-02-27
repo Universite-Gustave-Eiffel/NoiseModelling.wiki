@@ -117,7 +117,7 @@ BR_TriGrid3D(String buildingsTable, String heightFieldName, String sourcesTable,
  
  - **buildingsTable** table identifier that contain a geometry column of type POLYGON. Polygon Z value is the ground level.
  - **heightFieldName** column identifier in the buildings table that hold building height in meter.
- - **sourcesTable** table identifier that contain a geometry column of type POINT or LINESTRING.The table must contain the sound emission level in dB(A).
+ - **sourcesTable** table identifier that contain a geometry column of type POINT or LINESTRING.The table must contain the sound emission level in dB(A).Caution. The Z value is absolute. The source or receptors may be below the topology of the terrain.
  - **sourcesTableSoundFieldName** prefix identifier of the emission level column. ex 'DB_M' for columns 'DB_M100' to 'DB_M5000'.  
  - **groundTypeTable** table identifier of the ground category table. This table must contain a geometry field of type POLYGON. And a column 'G' of type double between 0 and 1.
  dimensionless coefficient G:
@@ -167,10 +167,10 @@ Sound propagation but the user provide the receiver coordinate (receiversTable).
 
 BR_PtGrid3D(String buildingsTable, String heightFieldName,String sourcesTable, String receiversTable, String sourcesTableSoundFieldName, String groundTypeTable, double maximumPropagationDistance, double maximumWallSeekingDistance, int soundReflectionOrder, int soundDiffractionOrder, double wallAlpha)
 
- - **buildingsTable** table identifier that contain a geometry column of type POLYGON.
+ - **buildingsTable** table identifier that contain a geometry column of type POLYGON. A digital elevation model is derived from the Z coordinates of the buildings polygons.
  - **heightFieldName** column identifier in the buildings table that hold building height in meter. 
- - **sourcesTable** table identifier that contain a geometry column of type POINT or LINESTRING.The table must contain the sound emission level in dB(A).
- - **receiversTable** table identifier that contain the list of evaluation point of sound level. This table must contains only POINT. And optionally an integer primary key.
+ - **sourcesTable** table identifier that contain a geometry column of type POINT or LINESTRING.The table must contain the sound emission level in dB(A). Caution. The Z value is absolute. The source or receptors may be below the topology of the terrain.
+ - **receiversTable** table identifier that contain the list of evaluation point of sound level. This table must contains only POINT. And optionally an integer primary key.Caution. The Z value is absolute. The source or receptors may be below the topology of the terrain.
  - **sourcesTableSoundFieldName** prefix identifier of the emission level column. ex 'DB_M' for columns 'DB_M100' to 'DB_M5000'.  
  - **groundTypeTable** table identifier of the ground category table. This table must contain a geometry field of type POLYGON. And a column 'G' of type double between 0 and 1.
  dimensionless coefficient G:
