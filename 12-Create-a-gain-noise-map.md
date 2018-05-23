@@ -71,5 +71,6 @@ create table mesh(pk_mesh serial, the_geom geometry, pk_v1 integer, pk_v2 intege
 
 drop table if exists indexed_points;
 create table indexed_points(pk_point serial, the_geom point) as select null, ST_MAKEPOINT(ST_X(the_geom), ST_Y(THE_GEOM), @RECEIVER_HEIGHT) the_geom from ST_EXPLODE('(SELECT ST_RemoveDuplicatedCoordinates(ST_COLLECT(ST_TOMULTIPOINT(the_geom))) the_geom from mesh)');
-
+create spatial index on indexed_points(the_geom);
+update mesh set pk_v1 = (select pk_point from indexed_points ip where st_expand(ST_POINTN(ST_EXTERIORRING(mesh.the_geom), 1), 1, 1) && ip.the_geom order by st_distance(mesh.the_geom, ip.the_geom) ASC LIMIT 1), pk_v2 = (select pk_point from indexed_points ip where st_expand(ST_POINTN(ST_EXTERIORRING(mesh.the_geom), 2), 1, 1) && ip.the_geom order by st_distance(mesh.the_geom, ip.the_geom) ASC LIMIT 1), pk_v3 = (select pk_point from indexed_points ip where st_expand(ST_POINTN(ST_EXTERIORRING(mesh.the_geom), 3), 1, 1) && ip.the_geom order by st_distance(mesh.the_geom, ip.the_geom) ASC LIMIT 1);
 ```
