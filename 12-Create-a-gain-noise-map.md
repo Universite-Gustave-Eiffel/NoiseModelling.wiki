@@ -41,7 +41,7 @@ drop table if exists additional_points;
 
 create table additional_points as select ST_MAKEPOINT(@XMIN + (X % @XCOUNT) * @DIST_RECEIVER, @YMIN + (X::integer / @XCOUNT::integer) * @DIST_RECEIVER, @RECEIVER_HEIGHT) the_geom from system_range(0,@XCOUNT * @YCOUNT);
 
-insert into ADDITIONAL_POINTS select r.the_geom from st_explode('(select ST_REMOVEDUPLICATEDCOORDINATES(st_collect(st_tomultipoint(st_densify(st_buffer(r.the_geom, @ROADS_RECEIVER_MINIMAL_DISTANCE,''endcap=square join=mitre ''), @DENSIFY_DIST_RECEIVER)))) the_geom from roads r, fence f where r.the_geom && f.the_geom)') r, fence f where st_intersects(r.the_geom, f.the_geom);
+insert into ADDITIONAL_POINTS select r.the_geom from st_explode('(select ST_REMOVEDUPLICATEDCOORDINATES(st_collect(st_tomultipoint(st_densify(st_buffer(r.the_geom, @ROADS_RECEIVER_MINIMAL_DISTANCE + 0.01,''endcap=square join=mitre ''), @DENSIFY_DIST_RECEIVER)))) the_geom from roads r, fence f where r.the_geom && f.the_geom)') r, fence f where st_intersects(r.the_geom, f.the_geom);
 
 delete from additional_points a where exists (select 1 from buildings b where a.the_geom && b.the_geom and ST_distance(b.the_geom, a.the_geom) < @BUILDINGS_RECEIVER_MINIMAL_DISTANCE limit 1);
 
