@@ -11,12 +11,6 @@ The function BR_PTGrid is the same function as BR_TriGrid but it take an adition
 Here a sample of how to generate a receiver list based on existing roads and buildings:
 
 ```sql
-drop table if exists buildings, roads;
-create table roads as select the_geom from ROADS_SRC;
-create spatial index on roads(the_geom);
-create table buildings as select the_geom from BUILDINGS_ZONE;
-create spatial index on buildings(the_geom);
-
 SET @ROADS_RECEIVER_MINIMAL_DISTANCE = 0.5;
 SET @BUILDINGS_RECEIVER_MINIMAL_DISTANCE = 1;
 SET @DIST_RECEIVER = 15.0;
@@ -27,12 +21,19 @@ SET @YCOUNT = SELECT ROUND((ST_YMAX(THE_GEOM) - ST_YMIN(THE_GEOM)) / @DIST_RECEI
 SET @XMIN = SELECT ST_XMIN(THE_GEOM) FROM FENCE;
 SET @YMIN = SELECT ST_YMIN(THE_GEOM) FROM FENCE;
 
+drop table if exists buildings, roads;
+create table roads as select the_geom from st_explode('(select ST_ToMultiSegments(st_simplifypreservetopology(st_linemerge(the_geom), @DENSIFY_DIST_RECEIVER)) the_geom  from ROADS_SRC)');
+create spatial index on roads(the_geom);
+create table buildings as select st_precisionreducer(st_simplifypreservetopology(the_geom, 0.1),1) the_geom from BUILDINGS_ZONE;
+create spatial index on buildings(the_geom);
+
 -- Areas around buildings without receivers
 
 drop table if exists buildings_buffer_tmp;
-create table buildings_buffer_tmp as select st_densify(st_union(st_accum(st_buffer(st_intersection(f.the_geom, st_precisionreducer(b.the_geom, 2)), @BUILDINGS_RECEIVER_MINIMAL_DISTANCE))), @DENSIFY_DIST_RECEIVER) the_geom from buildings b, fence f where f.the_geom && b.the_geom and st_intersects(f.the_geom, b.the_geom);
+create table buildings_buffer_tmp as select st_densify(st_union(st_accum(st_buffer(st_intersection(f.the_geom, st_precisionreducer(b.the_geom, 3)), @BUILDINGS_RECEIVER_MINIMAL_DISTANCE,'endcap=square join=bevel'))), @DENSIFY_DIST_RECEIVER) the_geom from buildings b, fence f where f.the_geom && b.the_geom and st_intersects(f.the_geom, b.the_geom);
 drop table if exists buildings_buffer;
 create table buildings_buffer as select * from st_explode('buildings_buffer_tmp');
+create spatial index on buildings_buffer(the_geom);
 drop table if exists buildings_buffer_tmp;
 
 -- Remove grid points inside buildings or roads buffer
@@ -41,7 +42,7 @@ drop table if exists additional_points;
 
 create table additional_points as select ST_MAKEPOINT(@XMIN + (X % @XCOUNT) * @DIST_RECEIVER, @YMIN + (X::integer / @XCOUNT::integer) * @DIST_RECEIVER, @RECEIVER_HEIGHT) the_geom from system_range(0,@XCOUNT * @YCOUNT);
 
-insert into ADDITIONAL_POINTS select r.the_geom from st_explode('(select ST_REMOVEDUPLICATEDCOORDINATES(st_collect(st_tomultipoint(st_densify(st_buffer(r.the_geom, @ROADS_RECEIVER_MINIMAL_DISTANCE + 0.01,''endcap=square join=mitre ''), @DENSIFY_DIST_RECEIVER)))) the_geom from roads r, fence f where r.the_geom && f.the_geom)') r, fence f where st_intersects(r.the_geom, f.the_geom);
+insert into ADDITIONAL_POINTS select r.the_geom from st_explode('(select ST_REMOVEDUPLICATEDCOORDINATES(st_collect(st_tomultipoint(st_densify(st_buffer(r.the_geom, @ROADS_RECEIVER_MINIMAL_DISTANCE + 0.1,''endcap=square join=mitre ''), @DENSIFY_DIST_RECEIVER)))) the_geom from roads r, fence f where r.the_geom && f.the_geom)') r, fence f where st_intersects(r.the_geom, f.the_geom);
 
 delete from additional_points a where exists (select 1 from buildings b where a.the_geom && b.the_geom and ST_distance(b.the_geom, a.the_geom) < @BUILDINGS_RECEIVER_MINIMAL_DISTANCE limit 1);
 
@@ -57,7 +58,7 @@ create spatial index on mesh_input(the_geom);
 -- Create a mesh of the free field areas
 
 drop table if exists mesh;
-create table mesh(pk_mesh serial, the_geom geometry, pk_v1 integer, pk_v2 integer, pk_v3 integer) as select null, the_geom, null, null, null from st_explode('(select st_constraineddelaunay(st_collect(the_geom)) the_geom from mesh_input)') m where not exists (select 1 from buildings b where b.the_geom && m.the_geom and st_contains(b.the_geom, st_centroid(m.the_geom)) limit 1);
+create table mesh(pk_mesh serial, the_geom geometry, pk_v1 integer, pk_v2 integer, pk_v3 integer) as select null, the_geom, null, null, null from st_explode('(select st_constraineddelaunay(st_collect(the_geom)) the_geom from mesh_input)') m where not exists (select 1 from buildings_buffer b where b.the_geom && m.the_geom and st_contains(b.the_geom, st_centroid(m.the_geom)) limit 1) and not exists (select 1 from ROADS R where R.the_geom && m.the_geom and ST_DISTANCE(r.the_geom, m.the_geom) < 0.01 limit 1);
 
 -- Create a table with indexed vertices of triangles
 
