@@ -66,4 +66,37 @@ drop table if exists indexed_points;
 create table indexed_points(pk_point serial, the_geom point) as select null, ST_MAKEPOINT(ST_X(the_geom), ST_Y(THE_GEOM), @RECEIVER_HEIGHT) the_geom from ST_EXPLODE('(SELECT ST_RemoveDuplicatedCoordinates(ST_COLLECT(ST_TOMULTIPOINT(the_geom))) the_geom from mesh)');
 create spatial index on indexed_points(the_geom);
 update mesh set pk_v1 = (select pk_point from indexed_points ip where st_expand(ST_POINTN(ST_EXTERIORRING(mesh.the_geom), 1), 1, 1) && ip.the_geom order by st_distance(mesh.the_geom, ip.the_geom) ASC LIMIT 1), pk_v2 = (select pk_point from indexed_points ip where st_expand(ST_POINTN(ST_EXTERIORRING(mesh.the_geom), 2), 1, 1) && ip.the_geom order by st_distance(mesh.the_geom, ip.the_geom) ASC LIMIT 1), pk_v3 = (select pk_point from indexed_points ip where st_expand(ST_POINTN(ST_EXTERIORRING(mesh.the_geom), 3), 1, 1) && ip.the_geom order by st_distance(mesh.the_geom, ip.the_geom) ASC LIMIT 1);
+
+-- Run first noise propagation
+
+drop table if exists RECEIVER_LVL;
+create table RECEIVER_LVL as select * from BR_PTGRID3D('buildings','HEIGHT','ROADS_SRC_ZONE','indexed_points','DB_M','','',200,50,0,0,0.23);
+
+-- create primary key
+alter table receiver_lvl alter column gid integer not null;
+create index on receiver_lvl(gid);
+delete from receiver_lvl R where CELL_ID > (SELECT MIN(CELL_ID) FROM RECEIVER_LVL RL WHERE R.GID = RL.GID);
+alter table receiver_lvl add primary key(GID); 
+
+-- Reconstruct tri_lvl table with mesh and computation result
+drop table if exists tri_lvl;
+create table tri_lvl as select the_geom, r1.w w_v1, r2.w w_v2, r3.w w_v3, r1.cell_id from MESH m, RECEIVER_LVL r1, RECEIVER_LVL r2,RECEIVER_LVL r3 where r1.GID = PK_V1 and r2.GID = PK_V2 and r3.GID = PK_V3; 
+
+-- Use the triangle area contouring interpolation (split triangle covering level parameter)
+-- iso lvls in w corresponding to dB->'45,50,55,60,65,70,75,200'
+-- the output iso will be [-inf to 45] -> 0 ]45 to 50] -> 1 etc..
+-- Theses levels corresponding to the ranges specified in the standard NF S 31 130 
+drop table if exists tricontouring_noise_map;
+create table tricontouring_noise_map AS SELECT * from ST_TriangleContouring('tri_lvl','w_v1','w_v2','w_v3',31622, 100000, 316227, 1000000, 3162277, 1e+7, 31622776, 1e+20);
+-- Merge adjacent triangle into polygons (multiple polygon by row, for unique isoLevel and cellId key)
+drop table if exists multipolygon_iso;
+create table multipolygon_iso as select ST_UNION(st_buffer(ST_ACCUM(the_geom),0)) the_geom ,idiso from tricontouring_noise_map GROUP BY IDISO, CELL_ID;
+
+-- Explode each row to keep only a polygon by row
+drop table if exists contouring_noise_map;
+create table contouring_noise_map as select the_geom,idiso from ST_Explode('multipolygon_iso');
+drop table multipolygon_iso;
+
+
+
 ```
