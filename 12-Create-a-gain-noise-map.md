@@ -22,9 +22,11 @@ SET @XMIN = SELECT ST_XMIN(THE_GEOM) FROM FENCE;
 SET @YMIN = SELECT ST_YMIN(THE_GEOM) FROM FENCE;
 
 drop table if exists buildings, roads;
-create table roads as select the_geom from st_explode('(select ST_ToMultiSegments(st_simplifypreservetopology(st_linemerge(the_geom), @DENSIFY_DIST_RECEIVER)) the_geom  from ROADS_SRC)');
+-- Set source height at 0.6 m 
+-- Journal of Sound and Vibration ( 1990) 143( 1 ), 39-50 ... equivalent point source height on highway vehicles
+create table roads as select pk,st_updatez(the_geom,0.6) the_geom,DB_M100, DB_M125, DB_M160, DB_M200, DB_M250, DB_M315, DB_M400, DB_M500, DB_M630, DB_M800, DB_M1000, DB_M1250, DB_M1600, DB_M2000, DB_M2500, DB_M3150, DB_M4000, DB_M5000 from st_explode('(select pk, ST_ToMultiSegments(st_simplifypreservetopology(st_linemerge(the_geom), @DENSIFY_DIST_RECEIVER)) the_geom, DB_M100, DB_M125, DB_M160, DB_M200, DB_M250, DB_M315, DB_M400, DB_M500, DB_M630, DB_M800, DB_M1000, DB_M1250, DB_M1600, DB_M2000, DB_M2500, DB_M3150, DB_M4000, DB_M5000  from ROADS_SRC_ZONE)');
 create spatial index on roads(the_geom);
-create table buildings as select st_precisionreducer(st_simplifypreservetopology(the_geom, 0.1),1) the_geom from BUILDINGS_ZONE;
+create table buildings as select st_precisionreducer(st_simplifypreservetopology(the_geom, 0.1),1) the_geom, hauteur height from BUILDINGS_ZONE;
 create spatial index on buildings(the_geom);
 
 -- Areas around buildings without receivers
@@ -67,12 +69,13 @@ create table indexed_points(pk_point serial, the_geom point) as select null, ST_
 create spatial index on indexed_points(the_geom);
 update mesh set pk_v1 = (select pk_point from indexed_points ip where st_expand(ST_POINTN(ST_EXTERIORRING(mesh.the_geom), 1), 1, 1) && ip.the_geom order by st_distance(mesh.the_geom, ip.the_geom) ASC LIMIT 1), pk_v2 = (select pk_point from indexed_points ip where st_expand(ST_POINTN(ST_EXTERIORRING(mesh.the_geom), 2), 1, 1) && ip.the_geom order by st_distance(mesh.the_geom, ip.the_geom) ASC LIMIT 1), pk_v3 = (select pk_point from indexed_points ip where st_expand(ST_POINTN(ST_EXTERIORRING(mesh.the_geom), 3), 1, 1) && ip.the_geom order by st_distance(mesh.the_geom, ip.the_geom) ASC LIMIT 1);
 
--- Run first noise propagation
-
+-- Optimise land use table for faster computation
+drop table if exists landuse;
+create table landuse as select the_geom, g from st_explode('(select st_tessellate(st_precisionreducer(st_simplifypreservetopology(the_geom, 0.1),1)) the_geom, g from LAND_USE_ZONE_CENSE_2KM)') L;
+create spatial index on landuse(the_geom);
 drop table if exists RECEIVER_LVL;
-create table RECEIVER_LVL as select * from BR_PTGRID3D('buildings','HEIGHT','ROADS_SRC_ZONE','indexed_points','DB_M','','',200,50,0,0,0.23);
+create table RECEIVER_LVL as select * from BR_PTGRID3D('BUILDINGS','HEIGHT','ROADS','indexed_points','DB_M','landuse','',750,50,1,0,0.23);
 
--- create primary key
 alter table receiver_lvl alter column gid integer not null;
 create index on receiver_lvl(gid);
 delete from receiver_lvl R where CELL_ID > (SELECT MIN(CELL_ID) FROM RECEIVER_LVL RL WHERE R.GID = RL.GID);
@@ -96,7 +99,4 @@ create table multipolygon_iso as select ST_UNION(st_buffer(ST_ACCUM(the_geom),0)
 drop table if exists contouring_noise_map;
 create table contouring_noise_map as select the_geom,idiso from ST_Explode('multipolygon_iso');
 drop table multipolygon_iso;
-
-
-
 ```
