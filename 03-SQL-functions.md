@@ -117,7 +117,7 @@ BR_TriGrid3D(String buildingsTable, String heightFieldName, String sourcesTable,
  
  - **buildingsTable** table identifier that contain a geometry column of type POLYGON. Polygon Z value is the ground level.
  - **heightFieldName** column identifier in the buildings table that hold building height in meter.
- - **sourcesTable** table identifier that contain a geometry column of type POINT or LINESTRING.The table must contain the sound emission level in dB(A).Caution. The Z value is absolute. The source or receptors may be below the topology of the terrain.
+ - **sourcesTable** table identifier that contain a geometry column of type POINT or LINESTRING.The table must contain the sound emission level in dB(A).Caution. The Z value is absolute. The source or receptors below the topology of the terrain are ignored. The source table must contain a primary key.
  - **sourcesTableSoundFieldName** prefix identifier of the emission level column. ex 'DB_M' for columns 'DB_M100' to 'DB_M5000'.  
  - **groundTypeTable** table identifier of the ground category table. This table must contain a geometry field of type POLYGON. And a column 'G' of type double between 0 and 1.
  dimensionless coefficient G:
