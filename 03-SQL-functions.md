@@ -87,8 +87,9 @@ BTW_SpectrumRepartition(int freqBand, double level)
 
 Table function.Sound propagation in 2 dimension. Return 6 columns. TRI_ID integer,THE_GEOM polygon,W_V1 double,W_V2 double,W_V3 double,CELL_ID integer.
  
-BR_TriGrid(VARCHAR buildingsTable, VARCHAR sourcesTable,VARCHAR sourcesTableSoundFieldName, VARCHAR groundTypeTable, double maximumPropagationDistance, double maximumWallSeekingDistance, double roadsWidth, double receiversDensification, double maximumAreaOfTriangle, int soundReflectionOrder, int soundDiffractionOrder, double wallAlpha)
+BR_TriGrid(Geometry envelopeGeometry, VARCHAR buildingsTable, VARCHAR sourcesTable,VARCHAR sourcesTableSoundFieldName, VARCHAR groundTypeTable, double maximumPropagationDistance, double maximumWallSeekingDistance, double roadsWidth, double receiversDensification, double maximumAreaOfTriangle, int soundReflectionOrder, int soundDiffractionOrder, double wallAlpha)
  
+ - **computeEnvelope** (Optionnal) Envelope of the receiver domain to compute. Without this parameter the envelope is the extent of the source table.
  - **buildingsTable** table identifier that contain a geometry column of type POLYGON.
  - **sourcesTable** table identifier that contain a geometry column of type POINT or LINESTRING.The table must contain the sound emission level in dB(A).
  - **sourcesTableSoundFieldName** prefix identifier of the emission level column. ex 'DB_M' for columns 'DB_M100' to 'DB_M5000'.  
@@ -113,8 +114,9 @@ BR_TriGrid(VARCHAR buildingsTable, VARCHAR sourcesTable,VARCHAR sourcesTableSoun
 
 Table function.Sound propagation in 3 dimension. Return 6 columns. TRI_ID integer,THE_GEOM polygon,W_V1 double,W_V2 double,W_V3 double,CELL_ID integer.
 
-BR_TriGrid3D(String buildingsTable, String heightFieldName, String sourcesTable, String sourcesTableSoundFieldName, String groundTypeTable, String demTable, double maximumPropagationDistance, double maximumWallSeekingDistance, double roadsWidth, double receiversDensification, double maximumAreaOfTriangle, int soundReflectionOrder, int soundDiffractionOrder, double wallAlpha)
+BR_TriGrid3D(Geometry computeEnvelope,String buildingsTable, String heightFieldName, String sourcesTable, String sourcesTableSoundFieldName, String groundTypeTable, String demTable, double maximumPropagationDistance, double maximumWallSeekingDistance, double roadsWidth, double receiversDensification, double maximumAreaOfTriangle, int soundReflectionOrder, int soundDiffractionOrder, double wallAlpha)
  
+ - **computeEnvelope** (Optionnal) Envelope of the receiver domain to compute. Without this parameter the envelope is the extent of the source table.
  - **buildingsTable** table identifier that contain a geometry column of type POLYGON. Polygon Z value is the ground level.
  - **heightFieldName** column identifier in the buildings table that hold building height in meter.
  - **sourcesTable** table identifier that contain a geometry column of type POINT or LINESTRING.The table must contain the sound emission level in dB(A).Caution. The Z value is absolute. The source or receptors below the topology of the terrain are ignored. The source table must contain a primary key.
