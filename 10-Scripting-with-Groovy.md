@@ -24,6 +24,7 @@ import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.Statement;
 import org.h2gis.h2spatial.CreateSpatialExtension;
+import java.util.HashSet;
 import java.sql.Connection;
 import java.sql.Statement;
 import org.h2gis.utilities.SFSUtilities;
@@ -68,9 +69,10 @@ try {
     // Run propagation on all cells
     // A cell is a subdivision of the computation area
     List<PropagationResultPtRecord> result = new ArrayList<>();
+    HashSet<Integer> processedReceivers = new HashSet<Integer>();
     for(int cellI = 0; cellI < pointNoiseMap.getGridDim(); cellI++) {
         for(int cellJ = 0; cellJ < pointNoiseMap.getGridDim(); cellJ++) {
-            result.addAll(pointNoiseMap.evaluateCell(connection, cellI, cellJ, new EmptyProgressVisitor()));
+            result.addAll(pointNoiseMap.evaluateCell(connection, cellI, cellJ, new EmptyProgressVisitor(), processedReceivers));
         }
     }
 
