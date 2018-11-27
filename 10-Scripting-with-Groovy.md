@@ -98,7 +98,7 @@ groovy -cp "bundle/commons-compress-1.9.jar;bin/cts-1.3.3.jar;bin/spatial-utilit
 
 Linux/Mac
 ```sh
-groovy -cp bundle/commons-compress-1.9.jar:bin/cts-1.3.3.jar:bin/spatial-utilities-1.1.1-SNAPSHOT.jar:bundle/h2.jar:bin/h2spatial-api-1.1.1-20141203.151348-41.jar:bundle/h2spatial-ext.jar:bundle/h2spatial.jar:bundle/h2network.jar:bundle/h2drivers.jar:bundle/jackson-core.jar:bundle/java-network-analyzer.jar:bundle/jgrapht-core.jar:bin/jts-1.13.jar:bundle/noisemap-core-2.0.0-SNAPSHOT.jar:bundle/noisemap-h2-2.0.0-SNAPSHOT.jar:bundle/postgis-jts-osgi.jar:bin/slf4j-api-1.6.0.jar:bin/slf4j-log4j12-1.6.0.jar:bundle/jdelaunay.jar:bin/log4j-1.2.16.jar noisemodelling_script.groovy
+groovy -cp bundle/commons-compress-1.9.jar:bin/cts-1.3.3.jar:bin/spatial-utilities-1.2.0.jar:bundle/h2.jar:bin/h2spatial-api-1.2.0.jar:bundle/h2spatial-ext.jar:bundle/h2spatial.jar:bundle/h2network.jar:bundle/h2drivers.jar:bundle/jackson-core.jar:bundle/java-network-analyzer.jar:bundle/jgrapht-core.jar:bin/jts-1.13.jar:bundle/org.orbisgis.noisemap-core.jar:bundle/org.orbisgis.noisemap-h2.jar:bundle/postgis-jts-osgi.jar:bin/slf4j-api-1.6.0.jar:bin/slf4j-log4j12-1.6.0.jar:bundle/jdelaunay.jar:bin/log4j-1.2.16.jar noisemodelling_script.groovy
 ```
 
 The result in this sample is printed, but you can also use the SQL function BR_PTGRID and save the table result as a shape file using a driver http://www.h2gis.org/docs/1.2/h2drivers/
