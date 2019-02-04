@@ -1,6 +1,8 @@
 Hill noise barrier using digital elevation model. This sample create a dem using gaussian function.
 However in your study you may feed a point cloud.
 
+## Producing genreric data
+
 ```sql
 -- make buildings table
 drop table if exists buildings;
