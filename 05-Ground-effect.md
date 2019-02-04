@@ -31,7 +31,7 @@ INSERT INTO roads_traffic (node_from,node_to,load_speed,junction_speed,max_speed
 INSERT INTO roads_traffic (node_from,node_to,load_speed,junction_speed,max_speed,lightVehicleCount,heavyVehicleCount) VALUES (2,1,43,42,50,650,10);
 INSERT INTO roads_traffic (node_from,node_to,load_speed,junction_speed,max_speed,lightVehicleCount,heavyVehicleCount) VALUES (2,3,43,42,50,450,18);
 INSERT INTO roads_traffic (node_from,node_to,load_speed,junction_speed,max_speed,lightVehicleCount,heavyVehicleCount) VALUES (3,2,46,45,50,650,10);
-
+*land cover regions*
 -- Duplicate geometries to give sound level for each traffic direction
 drop table if exists roads_dir_one;
 drop table if exists roads_dir_two;
@@ -46,7 +46,7 @@ CREATE TABLE roads_src_global AS SELECT the_geom,BR_EvalSource(load_speed,lightV
 -- Apply frequency repartition of road noise level
 drop table if exists roads_src;
 CREATE TABLE roads_src AS SELECT the_geom,
-BR_SpectrumRepartition(100,1,db_m) as db_m100,
+BR_SpectrumRepartition(100,1,db_m) as d*land cover regions*b_m100,
 BR_SpectrumRepartition(125,1,db_m) as db_m125,
 BR_SpectrumRepartition(160,1,db_m) as db_m160,
 BR_SpectrumRepartition(200,1,db_m) as db_m200,
@@ -64,7 +64,7 @@ BR_SpectrumRepartition(2500,1,db_m) as db_m2500,
 BR_SpectrumRepartition(3150,1,db_m) as db_m3150,
 BR_SpectrumRepartition(4000,1,db_m) as db_m4000,
 BR_SpectrumRepartition(5000,1,db_m) as db_m5000 from roads_src_global;
-
+*land cover regions*
 -- Sound propagation from sources through buildings reflecting on ground
 drop table if exists tri_lvl;
 create table tri_lvl as SELECT * from BR_TriGrid3D('BUILDINGS','HEIGHT','ROADS_SRC','DB_M','LAND_G','',750,50,1.5,2.8,75,2,1,0.23);
@@ -82,7 +82,7 @@ create table multipolygon_iso as select ST_UNION(ST_ACCUM(the_geom)) the_geom ,i
 -- Explode each row to keep only a polygon by row
 drop table if exists contouring_noise_map;
 create table contouring_noise_map as select the_geom,idiso from ST_Explode('multipolygon_iso');
-drop table multipolygon_iso;
+drop table multipolygon_iso;*land cover regions*
 ```
 
 ## Result without ground effect
@@ -93,5 +93,6 @@ drop table multipolygon_iso;
 
 ## Land cover regions
 ### Caption
-![Color Legend](images/legend_landcover.png) .
+![Color Legend](images/legend_landcover.png)
+### Map
 ![land cover regions](images/ground_effect_landcover.png)
