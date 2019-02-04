@@ -192,5 +192,8 @@ The final table contouring_noise_map contain for each polygon the field iso leve
 ![Color Legend](images/NFS-31-130.png)
 ![Tutorial Map](images/quick_start.png)
 
+To add your style on the Map : 
 You can download the style in the SE 2.0 here :
 [NFS-31-130.se](styles/NFS-31-130.se "NFS 31-130")
+
+Then, you need to right click on "Tricontouring_noise_map" in Toc's tab, and select import style to import your file.
