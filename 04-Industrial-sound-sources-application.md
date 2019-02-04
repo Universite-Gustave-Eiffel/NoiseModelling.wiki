@@ -1,3 +1,7 @@
+# Editing 04 Industrial sound sources application
+
+## Define a building Geometry
+
 First, define buildings geometry:
 ```mysql
 -- make buildings table
@@ -10,6 +14,7 @@ INSERT INTO buildings (the_geom) VALUES (ST_GeomFromText('MULTIPOLYGON (((80 30 
 INSERT INTO buildings (the_geom) VALUES (ST_GeomFromText('POLYGON ((137 89 0, 137 109 0, 153 109 0, 153 89 0, 137 89 0))'));
 INSERT INTO buildings (the_geom) VALUES (ST_GeomFromText('MULTIPOLYGON (((140 0 0,230 0 0, 230 60 0, 140 60 0,140 40 0,210 40 0,210 20 0, 140 20 0, 140 0 0)))'));
 ```
+## Create sound sources
 
 Then, create two punctual sound sources with uniform spectrum of 80 dB(A) and 100 dB(A) for each third octave band, between 100Hz and 5000Hz:
 
@@ -21,6 +26,8 @@ insert into sound_source values ('POINT (110 60)'::geometry, 80, 80, 80, 80, 80,
 insert into sound_source values ('POINT (26 61)'::geometry, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100);
 ```
 
+## Extends noise map calculation zone
+
 Just for extending the noise map calculation zone, add 2 "artificial" source points (with a sound power of -inf dB, i.e. Log10(0)) to specify a "bounding box" of triangulation zone (choose the source points such as they are localized at the extremity of the bounding box you want to consider):
 ```mysql
 INSERT INTO sound_source (the_geom, db_m100,db_m125,db_m160,db_m200,db_m250,db_m315,db_m400,db_m500,db_m630,
@@ -28,6 +35,8 @@ db_m800,db_m1000,db_m1250,db_m1600,db_m2000,db_m2500,db_m3150,db_m4000,db_m5000)
 INSERT INTO sound_source (the_geom, db_m100,db_m125,db_m160,db_m200,db_m250,db_m315,db_m400,db_m500,db_m630,
 db_m800,db_m1000,db_m1250,db_m1600,db_m2000,db_m2500,db_m3150,db_m4000,db_m5000) VALUES (ST_GeomFromText('POINT( 500 500 0 )'),Log10(0),Log10(0),Log10(0),Log10(0),Log10(0),Log10(0),Log10(0),Log10(0),Log10(0),Log10(0),Log10(0),Log10(0),Log10(0),Log10(0),Log10(0),Log10(0),Log10(0),Log10(0));
 ```
+
+## Calculation of the sound propagation
 
 Calculate the sound propagation from sources between buildings, with the following parameters :
 
