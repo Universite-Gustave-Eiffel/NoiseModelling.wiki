@@ -130,9 +130,8 @@ db_m800,db_m1000,db_m1250,db_m1600,db_m2000,db_m2500,db_m3150,db_m4000,db_m5000)
 ### Sound propagation
 Call the function BR_TriGrid to compute the propagation of sound from sound sources to a Delaunay triangulation vertices.
 
-BR_TriGrid(Geometry envelopeGeometry, VARCHAR buildingsTable, VARCHAR sourcesTable,VARCHAR sourcesTableSoundFieldName, VARCHAR groundTypeTable, double maximumPropagationDistance, double maximumWallSeekingDistance, double roadsWidth, double receiversDensification, double maximumAreaOfTriangle, int soundReflectionOrder, int soundDiffractionOrder, double wallAlpha)
+BR_TriGrid(buildingsTable, sourcesTable, sourcesTableSoundFieldName, groundTypeTable, maximumPropagationDistance, maximumWallSeekingDistance, roadsWidth, receiversDensification, maximumAreaOfTriangle, soundReflectionOrder, soundDiffractionOrder, wallAlpha)
  
- - **computeEnvelope** (Optionnal) Envelope of the receiver domain to compute. Without this parameter the envelope is the extent of the source table.
  - **buildingsTable** table identifier that contain a geometry column of type POLYGON.
  - **sourcesTable** table identifier that contain a geometry column of type POINT or LINESTRING.The table must contain the sound emission level in dB(A).
  - **sourcesTableSoundFieldName** prefix identifier of the emission level column. ex 'DB_M' for columns 'DB_M100' to 'DB_M5000'.  
