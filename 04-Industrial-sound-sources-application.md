@@ -1,5 +1,3 @@
-# Editing 04 Industrial sound sources application
-
 ## Define a building Geometry
 
 First, define buildings geometry:
