@@ -1,4 +1,4 @@
-# !!This tutorial is currently being written
+# /!!\ This tutorial is currently being written
 
 The function BR_TriGrid is useful to generate automatically the receivers coordinates and get a noise map to display.
 
