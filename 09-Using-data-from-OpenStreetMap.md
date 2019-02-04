@@ -17,6 +17,10 @@ In the GeoCatalog, import the `map.osm` file. It will create several tables.
 
 The following query will extract buildings using the projection UTM 30N. **Warning, switch to the correction projection.**
 
+The datasource is in WGS84, corresponding to 4326 code.
+You can change the code here : ST_SETSRID(ST_MAKEPOLYGON(ST_MAKELINE(THE_GEOM)), 4326), **32630**)
+The 32630 code corresponding to UTM 30N is great for dataset from the west part of France.
+
 ```sql
 -- Filter OSM entities to keep only buildings
 DROP TABLE IF EXISTS MAP_BUILDINGS;
