@@ -56,6 +56,7 @@ zone for more details). For each zone, an optimized coordinate system is defined
 UTM zone which covers your region (Wikipedia has a nice map showing the zones) and use its
 coordinate system.
 
+Here is the map : [Utm Zone Map](https://upload.wikimedia.org/wikipedia/commons/e/ed/Utm-zones.jpg)
 # 4. Extract roads
 
 ```sql
