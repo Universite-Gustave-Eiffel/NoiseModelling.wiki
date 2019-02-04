@@ -57,8 +57,10 @@ create table contouring_noise_map as select the_geom,idiso from ST_Explode('mult
 drop table multipolygon_iso;
 ```
 
+## Result of noise map
 ![Color Legend](images/NFS-31-130.png) ![top view](images/top_hill.png)
-*Result of noise map*
+
+## Generate map in ParaView
 
 You can export the noise map into a PLY file in order to render it in 3D application like [ParaView](http://www.paraview.org).
 
