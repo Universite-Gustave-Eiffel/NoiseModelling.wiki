@@ -84,9 +84,9 @@ CREATE TABLE roads_geo_and_traffic AS select * from roads_dir_one UNION select *
 drop table if exists roads_src_global;
 CREATE TABLE roads_src_global AS SELECT the_geom,BR_EvalSource(load_speed,lightVehicleCount,heavyVehicleCount,junction_speed,max_speed,road_type,ST_Z(ST_GeometryN(ST_ToMultiPoint(the_geom),1)),ST_Z(ST_GeometryN(ST_ToMultiPoint(the_geom),2)),ST_Length(the_geom),False) as db_m from roads_geo_and_traffic;
 ```
+Documentation on BR_EvalSource : [Br_EvalSource function](https://github.com/Ifsttar/NoiseModelling/wiki/03-SQL-functions#br_evalsource)
 
 ### Compute the spectrum repartition ###
-
 
 ```sql
 -- Apply frequency repartition of road noise level
@@ -111,6 +111,8 @@ BR_SpectrumRepartition(3150,1,db_m) as db_m3150,
 BR_SpectrumRepartition(4000,1,db_m) as db_m4000,
 BR_SpectrumRepartition(5000,1,db_m) as db_m5000 from roads_src_global;
 ```
+
+Documentation on BR_SpectrumRepartition : [BR_SpectrumRepartition](https://github.com/Ifsttar/NoiseModelling/wiki/03-SQL-functions#br_spectrumrepartition)
 
 Currently there is no way to set the computation envelope. BR_TRIGRID use the sound source envelope to make the noise map area. Then, to extend the noise map area we can introduce two sound source without significant sound level.
 
