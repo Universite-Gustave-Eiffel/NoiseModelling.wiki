@@ -90,7 +90,8 @@ drop table multipolygon_iso;
 
 ## Result with ground effect
 ![Color Legend](images/NFS-31-130.png) ![with_ground_effect](images/with_ground_effect.png)
- with ground effect(right)*
 
-![Color Legend](images/legend_landcover.png) ![land cover regions](images/ground_effect_landcover.png)
-*land cover regions*
+## Land cover regions
+### Caption
+![Color Legend](images/legend_landcover.png) .
+![land cover regions](images/ground_effect_landcover.png)
