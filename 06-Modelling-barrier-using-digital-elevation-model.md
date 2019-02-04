@@ -10,7 +10,7 @@ create table buildings ( the_geom GEOMETRY, height double );
 INSERT INTO buildings VALUES
 ('POLYGON ((80 -30 0,80 90 0,-10 90 0,-10 70 0,60 70 0,60 -30 0,80 -30 0))',5);
 drop table if exists sound_source;
-create table sound_source(the_geom geometry, db_m100 double,db_m125 double,db_m160 double,db_m200 double,db_m250 double,db_m315 double,db_m400 double,db_m500 double,db_m630 double,
+create table sound_source(the_geom ge*Result of noise map*ometry, db_m100 double,db_m125 double,db_m160 double,db_m200 double,db_m250 double,db_m315 double,db_m400 double,db_m500 double,db_m630 double,
 db_m800 double,db_m1000 double,db_m1250 double,db_m1600 double,db_m2000 double,db_m2500 double,db_m3150 double,db_m4000 double,db_m5000 double);
 insert into sound_source VALUES ('POINT(55 60 1)', 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100);
 INSERT INTO sound_source VALUES ('POINT( -300 -300 0 )',Log10(0),Log10(0),Log10(0),Log10(0),Log10(0),Log10(0),Log10(0),Log10(0),Log10(0),Log10(0),Log10(0),Log10(0),Log10(0),Log10(0),Log10(0),Log10(0),Log10(0),Log10(0));
@@ -27,7 +27,7 @@ SET @MOUNTAIN_Y = 50;
 SET @MONTAIN_WIDTH = 8;
 SET @MOUNTAIN_LENGTH = 50;
 create table all_dem(the_geom POINT,Z double as ST_Z(the_geom)) as select ST_MAKEPOINT(X * ((@DOMAIN_XMAX - @DOMAIN_XMIN) / @POINT_COUNT) + @DOMAIN_XMIN, Y * ((@DOMAIN_YMAX - @DOMAIN_YMIN) / @POINT_COUNT) + @DOMAIN_YMIN,
--- Gaussian
+-- Gaussian*Result of noise map*
 45 * EXP(-(POWER(X - ((@MOUNTAIN_X - @DOMAIN_XMIN) / (@DOMAIN_XMAX - @DOMAIN_XMIN) * @POINT_COUNT)  ,2) / @MONTAIN_WIDTH  + POWER(Y - ((@MOUNTAIN_Y - @DOMAIN_YMIN) / (@DOMAIN_YMAX - @DOMAIN_YMIN) * @POINT_COUNT) ,2) / @MOUNTAIN_LENGTH ))) the_geom,
 
 null  from (select X from system_range(0,@POINT_COUNT)),(select X Y from system_range(0,@POINT_COUNT)) ;
@@ -44,7 +44,7 @@ create table tri_lvl as SELECT * from BR_TriGrid3D('BUILDINGS','HEIGHT','SOUND_S
 -- Use the triangle area contouring interpolation (split triangle covering level parameter)
 -- iso lvls in w corresponding to dB->'45,50,55,60,65,70,75,200'
 -- the output iso will be [-inf to 45] -> 0 ]45 to 50] -> 1 etc..
--- Theses levels corresponding to the ranges specified in the standard NF S 31 130 
+-- Theses levels corresponding to the*Result of noise map* ranges specified in the standard NF S 31 130 
 drop table if exists tricontouring_noise_map;
 create table tricontouring_noise_map AS SELECT * from ST_TriangleContouring('tri_lvl','w_v1','w_v2','w_v3',31622, 100000, 316227, 1000000, 3162277, 1e+7, 31622776, 1e+20);
 
@@ -61,7 +61,7 @@ drop table multipolygon_iso;
 ![Color Legend](images/NFS-31-130.png) ![top view](images/top_hill.png)
 
 ## Generate map in ParaView
-
+*Result of noise map*
 You can export the noise map into a PLY file in order to render it in 3D application like [ParaView](http://www.paraview.org).
 
 ```groovy
@@ -75,7 +75,7 @@ CREATE INDEX ON NODES(the_geom);
 DROP TABLE IF EXISTS FACES;
 CREATE TABLE FACES(GID SERIAL, V1 BIGINT, V2 BIGINT, V3 BIGINT) AS SELECT null, (SELECT N.GID FROM NODES N WHERE N.THE_GEOM = ST_POINTN(ST_EXTERIORRING(T.THE_GEOM), 1)) , (SELECT N.GID FROM NODES N WHERE N.THE_GEOM = ST_POINTN(ST_EXTERIORRING(T.THE_GEOM), 2)), (SELECT N.GID FROM NODES N WHERE N.THE_GEOM = ST_POINTN(ST_EXTERIORRING(T.THE_GEOM), 3))FROM TRI_LVL T;""")
 def powerToColor(power) {
-     if(power < 31622)
+     if(power < 31622)*Result of noise map*
          return "76 200 0"
      else if(power < 100000)
          return "85 255 0"
@@ -91,7 +91,7 @@ def powerToColor(power) {
          return "213 0 255"
      else if(power < 1e+20)
          return "150 0 100"
-     else
+     else*Result of noise map*
          return "0 0 0"
 }
 def vertexCount = sql.rows("SELECT COUNT(*) CPT FROM NODES")[0]["CPT"]
@@ -111,7 +111,7 @@ new File("/home/fortin/workspaces/nm_4.1_test/plytest/model.ply").withWriter { o
      out.writeLine("end_header")
      // Vertex
      sql.eachRow("select * from nodes") { row ->
-        pt = row["THE_GEOM"].getCoordinate()
+        pt = row["THE_GEOM"].getCoord*Result of noise map*inate()
         out.writeLine(pt.x+" "+pt.y+" "+(pt.z * z_factor)+" "+powerToColor(row["W_M"]))
      }
      // Faces
@@ -121,5 +121,6 @@ new File("/home/fortin/workspaces/nm_4.1_test/plytest/model.ply").withWriter { o
 }
 ```
 
+## Result : 3D Map view
 ![3D view in ParaView](images/hill_noisemap3d.png)
 
