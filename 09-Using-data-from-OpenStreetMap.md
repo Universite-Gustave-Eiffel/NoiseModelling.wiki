@@ -6,6 +6,8 @@ In this tutorial we will use some real geospatial data. Buildings and roads geos
 
 Go to https://www.openstreetmap.org and zoom into the area of interest. The area must should not be greater than 3 square km (api limitation). You can however query larger zone by downloading region extracts (http://download.geofabrik.de)
 
+Or you can download a sample : [download](resources/mapOpenStreetMap.osm)
+
 The desired file format is `*.osm` or `*.osm.bz2`
 
 # 2. Transfer osm file into OrbisGIS database
