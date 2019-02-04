@@ -1,5 +1,6 @@
 This script require the loading of LANDCOVER2000 shapefile available on [Github source](https://github.com/irstv/noisemap/tree/master/noisemap-h2/src/test/resources/org/orbisgis/noisemap/h2/)
 
+## Test data generation (buildings, roads, traffic, noise, etc)
 
 ```sql
 drop table if exists buildings;
