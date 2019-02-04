@@ -4,7 +4,7 @@ The following sample demonstrate the use of the Groovy scripting language to com
 
 A ready package published here contain all useful dependencies:
 
-https://github.com/Ifsttar/NoiseModelling/releases/download/2.0.1.SNAPSHOT/orbisgis-5.0.1-noisemap-2.0.1.SNAPSHOT.zip
+https://github.com/Ifsttar/NoiseModelling/releases/download/2.1.2-SNAPSHOT/orbisgis-noisemodelling-2018-07-18.zip
 
 You have to install **Java** from version 7 (Greater is ok)
 
@@ -17,13 +17,12 @@ Create a new file "noisemodelling_script.groovy" in the root orbisgis folder con
 It run the Quick-Start sample with the evaluation of specific point.
 
 ```groovy
-// Sample groovy script
+ // Sample groovy script
 // Install groovy then run start.sh
 
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.Statement;
-import org.h2gis.h2spatial.CreateSpatialExtension;
 import java.util.HashSet;
 import java.sql.Connection;
 import java.sql.Statement;
@@ -33,8 +32,9 @@ import org.orbisgis.noisemap.h2.BR_PtGrid;
 import org.orbisgis.noisemap.h2.BR_SpectrumRepartition;
 import org.orbisgis.noisemap.h2.BR_EvalSource;
 import org.orbisgis.noisemap.core.jdbc.PointNoiseMap;
-import org.h2gis.h2spatialapi.EmptyProgressVisitor;
+import org.h2gis.api.EmptyProgressVisitor;
 import org.orbisgis.noisemap.core.PropagationResultPtRecord;
+import org.h2gis.functions.factory.H2GISFunctions;
 
 Class.forName("org.h2.Driver")
 
@@ -45,11 +45,11 @@ try {
 
     // Import spatial and noise functions, domains and drivers
     // If you are using a file database, you have to do only that once.
-    org.h2gis.h2spatialext.CreateSpatialExtension.initSpatialExtension(connection);
-    CreateSpatialExtension.registerFunction(st, new BR_PtGrid3D(), "");
-    CreateSpatialExtension.registerFunction(st, new BR_PtGrid(), "");
-    CreateSpatialExtension.registerFunction(st, new BR_SpectrumRepartition(), "");
-    CreateSpatialExtension.registerFunction(st, new BR_EvalSource(), "");
+    org.h2gis.functions.factory.H2GISFunctions.load(connection);
+    H2GISFunctions.registerFunction(st, new BR_PtGrid3D(), "");
+    H2GISFunctions.registerFunction(st, new BR_PtGrid(), "");
+    H2GISFunctions.registerFunction(st, new BR_SpectrumRepartition(), "");
+    H2GISFunctions.registerFunction(st, new BR_EvalSource(), "");
 
     // Run external SQL script for input data
     // You could also import data files using drivers http://www.h2gis.org/docs/1.2/h2drivers/
@@ -98,7 +98,7 @@ groovy -cp "bundle/commons-compress-1.9.jar;bin/cts-1.3.3.jar;bin/spatial-utilit
 
 Linux/Mac
 ```sh
-groovy -cp bundle/commons-compress-1.9.jar:bin/cts-1.3.3.jar:bin/spatial-utilities-1.2.0.jar:bundle/h2.jar:bin/h2spatial-api-1.2.0.jar:bundle/h2spatial-ext.jar:bundle/h2spatial.jar:bundle/h2network.jar:bundle/h2drivers.jar:bundle/jackson-core.jar:bundle/java-network-analyzer.jar:bundle/jgrapht-core.jar:bin/jts-1.13.jar:bundle/org.orbisgis.noisemap-core.jar:bundle/org.orbisgis.noisemap-h2.jar:bundle/postgis-jts-osgi.jar:bin/slf4j-api-1.6.0.jar:bin/slf4j-log4j12-1.6.0.jar:bundle/jdelaunay.jar:bin/log4j-1.2.16.jar noisemodelling_script.groovy
+groovy -cp bundle/commons-compress-1.9.jar:bin/cts-1.3.3.jar:bin/spatial-utilities-1.2.0.jar:bin/h2spatial-api-1.2.0.jar:bin/jts-1.13.jar:bin/slf4j-api-1.6.0.jar:bin/slf4j-log4j12-1.6.0.jar:bin/log4j-1.2.16.jar:bundle/*:sys-bundle/* noisemodelling_script.groovy
 ```
 
 The result in this sample is printed, but you can also use the SQL function BR_PTGRID and save the table result as a shape file using a driver http://www.h2gis.org/docs/1.2/h2drivers/
