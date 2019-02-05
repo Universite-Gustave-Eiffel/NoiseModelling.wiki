@@ -4,9 +4,9 @@ The processing is done through SQL requests with the following SQL functions:
 
 Return the dB(A) global value of equivalent source power of combined light and heavy traffic.
 
-1. BR_EvalSource(double speed_load, int vl_per_hour, int pl_per_hour)
-2. BR_EvalSource(double speed_load, int vl_per_hour, int pl_per_hour, double beginZ, double endZ,double road_length_2d)
-3. BR_EvalSource(double speed_load, int vl_per_hour, int pl_per_hour, double speed_junction, double speed_max,int copound_roadtype,  double beginZ, double endZ, double roadLength2d, boolean isQueue)
+1. BR_EvalSource(double speed_load, int lv_per_hour, int hv_per_hour)
+2. BR_EvalSource(double speed_load, int lv_per_hour, int hv_per_hour, double beginZ, double endZ,double road_length_2d)
+3. BR_EvalSource(double speed_load, int lv_per_hour, int hv_per_hour, double speed_junction, double speed_max,int copound_roadtype,  double beginZ, double endZ, double roadLength2d, boolean isQueue)
 4. BR_EvalSource(double lv_speed, double hv_speed,int vl_per_hour, int pl_per_hour, double beginZ, double endZ,double road_length_2d)
 
 The function 3 evaluate the hv_speed using speed_junction, speed_max, copound_roadtype and isQueue.
@@ -16,8 +16,8 @@ The function 4 is the complete evaluation function without default parameters.
 Parameters:
 
  - **speed_load** Average speed of vehicles.
- - **vl_per_hour** Average light vehicle by hour
- - **pl_per_hour** Average heavy vehicle by hour
+ - **lv_per_hour** Average light vehicle by hour
+ - **hv_per_hour** Average heavy vehicle by hour
  - **beginZ** Beginning of road height. Used to compute slope.
  - **endZ** End of road height. Used to compute slope.
  - **road_length_2d** 2D length of road. Used to compute slope.
