@@ -114,7 +114,7 @@ BR_TriGrid(Geometry envelopeGeometry, VARCHAR buildingsTable, VARCHAR sourcesTab
 
 Table function.Sound propagation in 3 dimension. Return 6 columns. TRI_ID integer,THE_GEOM polygon,W_V1 double,W_V2 double,W_V3 double,CELL_ID integer.
 
-BR_TriGrid3D(Geometry computeEnvelope,String buildingsTable, String heightFieldName, String sourcesTable, String sourcesTableSoundFieldName, String groundTypeTable, String demTable, double maximumPropagationDistance, double maximumWallSeekingDistance, double roadsWidth, double receiversDensification, double maximumAreaOfTriangle, int soundReflectionOrder, int soundDiffractionOrder, double wallAlpha)
+BR_TriGrid3D(Geometry computeEnvelope,VARCHAR buildingsTable, VARCHAR heightFieldName, VARCHAR sourcesTable, VARCHAR sourcesTableSoundFieldName, VARCHAR groundTypeTable, VARCHAR demTable, double maximumPropagationDistance, double maximumWallSeekingDistance, double roadsWidth, double receiversDensification, double maximumAreaOfTriangle, int soundReflectionOrder, int soundDiffractionOrder, double wallAlpha)
  
  - **computeEnvelope** (Optionnal) Envelope of the receiver domain to compute. Without this parameter the envelope is the extent of the source table.
  - **buildingsTable** table identifier that contain a geometry column of type POLYGON. Polygon Z value is the ground level.
@@ -143,7 +143,7 @@ BR_TriGrid3D(Geometry computeEnvelope,String buildingsTable, String heightFieldN
 
 Sound propagation but the user provide the receiver coordinate (receiversTable). This receiver table must provide an integer primary key in order to be linked with the result table that provide a corresponding identifier.
 
-BR_PtGrid(String buildingsTable,String sourcesTable, String receiversTable, String sourcesTableSoundFieldName, String groundTypeTable,String demTable, double maximumPropagationDistance, double maximumWallSeekingDistance, int soundReflectionOrder, int soundDiffractionOrder, double wallAlpha)
+BR_PtGrid(VARCHAR buildingsTable,VARCHAR sourcesTable, VARCHAR receiversTable, VARCHAR sourcesTableSoundFieldName, VARCHAR groundTypeTable,VARCHAR demTable, double maximumPropagationDistance, double maximumWallSeekingDistance, int soundReflectionOrder, int soundDiffractionOrder, double wallAlpha)
 
  - **buildingsTable** table identifier that contain a geometry column of type POLYGON.
  - **sourcesTable** table identifier that contain a geometry column of type POINT or LINESTRING.The table must contain the sound emission level in dB(A). The source table must contain a primary key.
@@ -167,7 +167,7 @@ BR_PtGrid(String buildingsTable,String sourcesTable, String receiversTable, Stri
 
 Sound propagation but the user provide the receiver coordinate (receiversTable). This receiver table must provide an integer primary key in order to be linked with the result table that provide a corresponding identifier.
 
-BR_PtGrid3D(String buildingsTable, String heightFieldName,String sourcesTable, String receiversTable, String sourcesTableSoundFieldName, String groundTypeTable, double maximumPropagationDistance, double maximumWallSeekingDistance, int soundReflectionOrder, int soundDiffractionOrder, double wallAlpha)
+BR_PtGrid3D(VARCHAR buildingsTable, VARCHAR heightFieldName,VARCHAR sourcesTable, VARCHAR receiversTable, VARCHAR sourcesTableSoundFieldName, VARCHAR groundTypeTable, double maximumPropagationDistance, double maximumWallSeekingDistance, int soundReflectionOrder, int soundDiffractionOrder, double wallAlpha)
 
  - **buildingsTable** table identifier that contain a geometry column of type POLYGON. A digital elevation model is derived from the Z coordinates of the buildings polygons.
  - **heightFieldName** column identifier in the buildings table that hold building height in meter. 
