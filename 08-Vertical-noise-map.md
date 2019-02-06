@@ -50,13 +50,19 @@ SET @DOMAIN_ZMIN = 0;
 SET @DOMAIN_ZMAX = 40;
 SET @POINT_COUNT = 200; 
 SET @POINT_ZCOUNT = 50; 
+
+-- Creating table of receiver around the cut.
 drop table if exists receivers_cut;
 create table receivers_cut(gid serial, the_geom POINT,Z double as ST_Z(the_geom)) as select null,ST_MAKEPOINT(((@DOMAIN_XMAX - @DOMAIN_XMIN) * (XY/@POINT_COUNT)) + @DOMAIN_XMIN, (@DOMAIN_YMAX - @DOMAIN_YMIN) * (XY/@POINT_COUNT) + @DOMAIN_YMIN,(@DOMAIN_ZMAX - @DOMAIN_ZMIN) * (Z/@POINT_ZCOUNT) + @DOMAIN_ZMIN + CASEWHEN(XY % 2 = 0, 0, (@DOMAIN_ZMAX - @DOMAIN_ZMIN) / (@POINT_ZCOUNT * 2)::double)) the_geom, null  from (select X::double XY from system_range(0,@POINT_COUNT)),(select X::double Z from system_range(0,@POINT_ZCOUNT)) ;
 -- Add grounds layer for illustration
 drop table if exists building2d;
 create table building2d as select 'POLYGON((60 0, 80 0, 80 5, 60 5, 60 0))'::geometry the_geom;
+
+-- Creating the propagation line
 drop table if exists propa_line;
 create table propa_line as select ST_MAKELINE(ST_MAKEPOINT(@DOMAIN_XMIN, @DOMAIN_YMIN),ST_MAKEPOINT(@DOMAIN_XMAX, @DOMAIN_YMAX))  the_geom;
+
+-- Creating the Delauney grid
 drop table if exists grid_del, expl_grid;
 create table grid_del as select ST_CONSTRAINEDDELAUNAY(ST_ACCUM(the_geom), 1) the_geom from dem;
 create table expl_grid(the_geom LINESTRING, GID SERIAL) as select the_geom, EXPLOD_ID GID from ST_EXPLODE('GRID_DEL');
@@ -69,11 +75,13 @@ create table source2D as select ST_MAKEPOINT(ST_X(the_geom), ST_Z(the_geom)) the
 ```
 
 ## Do sound propagation
+-- Generating sound propagation level on receivers
 ```sql
 drop table if exists RECEIVER_LVL;
 create table RECEIVER_LVL as select * from BR_PTGRID3D('BUILDINGS','HEIGHT','SOUND_SOURCE','RECEIVERS_CUT','DB_M','','DEM',750,50,2,1,0.23);
 ```
 ## Create noise map
+-- Generating table of the noise map
 ```mysql
 drop table if exists receiver_cloud,delaun;
 create table receiver_cloud(the_geom POINT) as select ST_MAKEPOINT(ST_X(the_geom), ST_Z(the_geom), W) the_geom from RECEIVER_LVL A JOIN RECEIVERS_CUT B ON A.GID = B.GID;
