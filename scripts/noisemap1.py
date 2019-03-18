@@ -139,8 +139,8 @@ def main():
     print("Connected!\n")
 
     # Init spatial features
-    cursor.execute("CREATE ALIAS IF NOT EXISTS SPATIAL_INIT FOR \"org.h2gis.h2spatialext.CreateSpatialExtension.initSpatialExtension\";")
-    cursor.execute("CALL SPATIAL_INIT();")
+    cursor.execute("CREATE ALIAS IF NOT EXISTS H2GIS_SPATIAL FOR \"org.h2gis.functions.factory.H2GISFunctions.load\";")
+    cursor.execute("CALL H2GIS_SPATIAL();")
 
     # Init NoiseModelling functions
     cursor.execute("CREATE ALIAS IF NOT EXISTS BR_PtGrid3D FOR \"org.orbisgis.noisemap.h2.BR_PtGrid3D.noisePropagation\";")
@@ -153,3 +153,5 @@ def main():
 
     executeScenario1(cursor)
 main()
+
+
