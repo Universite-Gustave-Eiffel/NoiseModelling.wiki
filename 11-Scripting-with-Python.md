@@ -4,7 +4,7 @@ The following sample demonstrate the use of the Python scripting language to com
 
 A ready package published here contain all usefull dependencies:
 
-https://github.com/Ifsttar/NoiseMap/releases/download/2.0.0/orbisgis.zip
+https://github.com/Ifsttar/NoiseModelling/releases/download/2.1.2-SNAPSHOT/orbisgis-noisemodelling-2018-07-18.zip
 
 You have to install **Java** from version 7 (Greater is ok)
 
@@ -174,8 +174,8 @@ def main():
     print("Connected!\n")
 
     # Init spatial features
-    cursor.execute("CREATE ALIAS IF NOT EXISTS SPATIAL_INIT FOR \"org.h2gis.h2spatialext.CreateSpatialExtension.initSpatialExtension\";")
-    cursor.execute("CALL SPATIAL_INIT();")
+    cursor.execute("CREATE ALIAS IF NOT EXISTS H2GIS_SPATIAL FOR \"org.h2gis.functions.factory.H2GISFunctions.load\";")
+    cursor.execute("CALL H2GIS_SPATIAL();")
 
     # Init NoiseModelling functions
     cursor.execute("CREATE ALIAS IF NOT EXISTS BR_PtGrid3D FOR \"org.orbisgis.noisemap.h2.BR_PtGrid3D.noisePropagation\";")
